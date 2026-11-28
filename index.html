@@ -257,7 +257,7 @@ const CONFIG = {
   baseDate: '2027-02-28',          // 경력 산정 기준일
   careerFrom: '2022-03-01',        // 일반경력점 산정 시작(최근 5년)
   monthlyFromYear: 2026,           // 이 학년도부터 월평정점(근무월수환산점) 칸에 입력
-  expireMonths: { teacher: 60, vice: 36 }, // 현임교 근무상한(교사 5년, 교(원)감 3년)
+  expireMonths: 60,                // 교사 현임교 근무상한 5년 (점검 대상: 교사 내신서만)
   minMonthsForRegular: 12,         // 현임교 1년 미만은 정기 전보 내신 불가
   maxWish: { '희망': 4, '만기': 6, '조정': 6, '특례': 1 },
   gradeTable: {
@@ -543,7 +543,8 @@ function check(d) {
   const base = parseDate(CONFIG.baseDate);
   const careerFrom = parseDate(CONFIG.careerFrom);
   const pos = b['직위'] || '';
-  const isVice = /교감|원감/.test(pos);
+  if (/교감|원감|교장|원장/.test(pos))
+    add('대상', '확인', '전보기본사항 직위', `직위가 ‘${pos}’입니다. 이 점검기는 교사 내신서 기준이라 교(원)감 전보조서는 결과가 맞지 않을 수 있습니다.`);
   const reason = nz(b['전보사유']);
   const curSchool = b['현임교'] || '';
 
@@ -581,8 +582,8 @@ function check(d) {
   // A10, A11 자격·만기
   const curM = curR ? monthsBetween(curR.s, curR.e) : null;
   if (curM != null) {
-    const lim = isVice ? CONFIG.expireMonths.vice : CONFIG.expireMonths.teacher;
-    const limTxt = isVice ? '3년' : '5년';
+    const lim = CONFIG.expireMonths;
+    const limTxt = `${lim / 12}년`;
     if (curM < CONFIG.minMonthsForRegular && /희망|만기/.test(reason))
       add('A10', '오류', '전보기본사항 전보사유', `현임교 근무가 ${ymStr(curM)}로 1년 미만이라 정기 전보(${b['전보사유']}) 내신 대상이 아닙니다(인사관리기준 제8조 ①). 특례·비정기 해당 여부를 확인해 주세요.`);
     else add('A10', '통과', '내신 자격', `현임교 ${ymStr(curM)}`);
