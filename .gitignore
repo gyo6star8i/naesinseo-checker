@@ -1,0 +1,4 @@
+# 실제 내신서 PDF 등 개인정보 파일은 절대 커밋하지 않음
+*.pdf
+node_modules/
+out*.html

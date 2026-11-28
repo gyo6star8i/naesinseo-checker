@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data:">
+<title>전보내신서 점검기</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d232b;--sub:#5d6875;--line:#e1e5ea;--accent:#1f5fbf;--accent-soft:#e8f0fc;--err:#c0352b;--err-soft:#fdecea;--chk:#a86400;--chk-soft:#fff4e0;--ok:#2f7d4f;--ok-soft:#e8f5ec;--code:#f1f3f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2128;--ink:#e6e9ed;--sub:#9aa4b0;--line:#2e343d;--accent:#7aa7ec;--accent-soft:#22304a;--err:#f08378;--err-soft:#3a2220;--chk:#f0b660;--chk-soft:#3a2e1a;--ok:#7cc79a;--ok-soft:#1d3326;--code:#252a32}}
+:root[data-theme="dark"]{--bg:#14171c;--card:#1d2128;--ink:#e6e9ed;--sub:#9aa4b0;--line:#2e343d;--accent:#7aa7ec;--accent-soft:#22304a;--err:#f08378;--err-soft:#3a2220;--chk:#f0b660;--chk-soft:#3a2e1a;--ok:#7cc79a;--ok-soft:#1d3326;--code:#252a32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+header h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--sub);font-size:14px}
+.badge-safe{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600}
+.drop{display:block;margin:20px 0 12px;border:2px dashed var(--line);border-radius:12px;background:var(--card);padding:32px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.drop span{color:var(--sub);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:8px 0 16px;font-size:14px;color:var(--sub)}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0d1420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0d1420}}
+button:disabled{opacity:.5;cursor:default}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--sub)}
+.stat.err b{color:var(--err)}.stat.chk b{color:var(--chk)}
+.school{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.school>h2{margin:0;padding:14px 16px;font-size:17px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.school>h2 small{font-weight:400;color:var(--sub);font-size:13px}
+.school .body{padding:12px 16px 16px}
+.person{border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.person summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.person summary::-webkit-details-marker{display:none}
+.person summary .nm{font-weight:600}
+.person summary .meta{color:var(--sub);font-size:13px}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px}
+.pill.err{background:var(--err-soft);color:var(--err)}.pill.chk{background:var(--chk-soft);color:var(--chk)}.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.person .inner{padding:0 12px 12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;white-space:nowrap}
+td.sev{white-space:nowrap}
+.tbl{overflow-x:auto}
+.pass-toggle{font-size:13px;color:var(--sub);margin:8px 0 4px}
+tr.pass{display:none}.showpass tr.pass{display:table-row}
+.msgbox h3{font-size:15px;margin:14px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+textarea{width:100%;min-height:220px;font:13.5px/1.6 inherit;font-family:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--code);color:var(--ink);resize:vertical}
+.headcount{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:4px 0 8px}
+.headcount input{width:70px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.warn{color:var(--chk);font-weight:600}
+.filerr{background:var(--err-soft);color:var(--err);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.empty{color:var(--sub);text-align:center;padding:24px 0}
+.data{font-size:13px;color:var(--sub)}
+.data summary{cursor:pointer;margin-top:8px}
+.data dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:6px 0}
+.data dt{color:var(--sub)}.data dd{margin:0;color:var(--ink)}
+footer{margin-top:28px;color:var(--sub);font-size:13px}
+footer ul{padding-left:18px;margin:6px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+@media (max-width:640px){.summary{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 16px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>관내 전보내신서 점검기</h1>
+  <p id="ver"></p>
+  <span class="badge-safe">이 PC 브라우저 안에서만 처리 · 인터넷으로 전송하지 않음</span>
+</header>
+
+<label class="drop" id="drop">
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+  <strong>NEIS에서 내려받은 전보내신서 PDF를 여기에 끌어다 놓으세요</strong>
+  <span>또는 클릭해서 선택 · 여러 파일, 여러 명이 묶인 PDF 모두 가능</span>
+</label>
+<div class="opts">
+  <label><input type="checkbox" id="optCheck" checked> 안내문에 [확인] 항목도 넣기</label>
+  <label><input type="checkbox" id="optName"> 안내문·화면에 성명 그대로 표시</label>
+  <button id="clear" disabled>모두 지우기</button>
+</div>
+
+<div id="out"><p class="empty">PDF를 올리면 학교별 점검 결과와 교감선생님께 보낼 안내문이 여기에 나옵니다.</p></div>
+
+<footer>
+  <b>사용 안내</b>
+  <ul>
+    <li>파일은 이 브라우저 메모리에서만 읽고, 창을 닫으면 사라집니다. 이 파일은 인터넷이 끊긴 상태에서도 동작합니다.</li>
+    <li>[수정]은 규정상 바로잡아야 하는 오류, [확인]은 사유가 있을 수 있어 학교 확인이 필요한 항목입니다. 유예·특례 증빙, 특수경력·가산점 대상 여부는 담당자가 서류로 판단해 주세요.</li>
+    <li>스캔(이미지) PDF는 글자를 읽을 수 없습니다. NEIS에서 바로 저장한 PDF를 사용하세요.</li>
+  </ul>
+</footer>
+</div>
+
+<script type="text/plain" id="pdfjs-b64">__PDFJS_B64__</script>
+<script type="text/plain" id="worker-b64">__WORKER_B64__</script>
+<script>
+__CORE__
+</script>
+<script>
+(function(){
+'use strict';
+const C = window.NaesinCore;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#ver').textContent = `점검 기준: ${C.CONFIG.title} 인사관리기준 및 실무요령 · 경력 산정 기준일 ${C.CONFIG.baseDate.replace(/-/g,'. ').replace(/\. 0/g,'. ')}.`;
+
+const b64ToUrl = id => {
+  const bin = atob(document.getElementById(id).textContent.trim());
+  const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([u8], { type: 'text/javascript' }));
+};
+let pdfjsP = null;
+function loadPdfjs() {
+  if (!pdfjsP) pdfjsP = import(b64ToUrl('pdfjs-b64')).then(m => { m.GlobalWorkerOptions.workerSrc = b64ToUrl('worker-b64'); return m; });
+  return pdfjsP;
+}
+
+const state = { files: [], people: [], errors: [], headcount: {} };
+
+async function extract(buf) {
+  const pdfjs = await loadPdfjs();
+  const doc = await pdfjs.getDocument({ data: buf, isEvalSupported: false, disableFontFace: true, useSystemFonts: false }).promise;
+  const pages = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const pg = await doc.getPage(p); const vp = pg.getViewport({ scale: 1 }); const tc = await pg.getTextContent();
+    pages.push({ items: tc.items.map(it => ({ x: it.transform[4], y: vp.height - it.transform[5], w: it.width, str: it.str })) });
+  }
+  await doc.destroy();
+  return pages;
+}
+
+async function handleFiles(list) {
+  const files = [...list].filter(f => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+  if (!files.length) return;
+  $('#out').innerHTML = '<p class="empty">읽는 중…</p>';
+  for (const f of files) {
+    try {
+      const pages = await extract(new Uint8Array(await f.arrayBuffer()));
+      const docs = C.splitDocuments(pages).filter(d => d.items.some(it => /※/.test(it.str)));
+      if (!docs.length) { state.errors.push(`${f.name}: 내신서 글자를 읽지 못했습니다. 스캔(이미지) PDF이거나 내신서 양식이 아닙니다.`); continue; }
+      docs.forEach((d, i) => {
+        const parsed = C.parseDocument(d);
+        const result = C.check(parsed);
+        state.people.push({ file: f.name, idx: i + 1, pages: d.pages, parsed, info: C.person(parsed), result });
+      });
+    } catch (e) {
+      state.errors.push(`${f.name}: 파일을 여는 중 오류가 났습니다(${e && e.message ? e.message : e}).`);
+    }
+  }
+  render();
+}
+
+function groupBySchool() {
+  const m = new Map();
+  for (const p of state.people) { if (!m.has(p.info.school)) m.set(p.info.school, []); m.get(p.info.school).push(p); }
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+}
+
+function headcountNote(school, ps) {
+  const n = +state.headcount[school];
+  if (!n) return null;
+  const applicants = ps.filter(p => !/만기/.test(p.info.reason)).length;
+  const limit = /특수교육지원센터/.test(school) ? n * 2 / 3 : n / 2;
+  return { applicants, limit, over: applicants > limit };
+}
+
+function schoolMessage(school, ps) {
+  const opt = { includeCheck: $('#optCheck').checked, showName: $('#optName').checked };
+  let msg = C.buildMessage(school, ps, opt);
+  const h = headcountNote(school, ps);
+  if (h && h.over && opt.includeCheck) msg = msg.replace(/\n\n감사합니다\.$/, `\n\n※ 만기자를 제외한 내신자가 ${h.applicants}명으로 교사 현원의 ${/특수교육지원센터/.test(school) ? '3분의 2' : '2분의 1'}(${Math.floor(h.limit)}명)을 넘습니다. 내신 인원을 확인해 주시기 바랍니다(실무요령 1-가-(2)).\n\n감사합니다.`);
+  return msg;
+}
+
+function render() {
+  const showName = $('#optName').checked;
+  $('#clear').disabled = !state.people.length && !state.errors.length;
+  if (!state.people.length && !state.errors.length) { $('#out').innerHTML = '<p class="empty">PDF를 올리면 학교별 점검 결과와 교감선생님께 보낼 안내문이 여기에 나옵니다.</p>'; return; }
+  let nErr = 0, nChk = 0;
+  state.people.forEach(p => p.result.findings.forEach(f => { if (f.sev === '오류') nErr++; else if (f.sev === '확인') nChk++; }));
+  const groups = groupBySchool();
+  let h = state.errors.map(e => `<div class="filerr">${esc(e)}</div>`).join('');
+  h += `<div class="summary">
+    <div class="stat"><b>${groups.length}</b><span>학교</span></div>
+    <div class="stat"><b>${state.people.length}</b><span>내신서</span></div>
+    <div class="stat err"><b>${nErr}</b><span>수정 필요</span></div>
+    <div class="stat chk"><b>${nChk}</b><span>확인 필요</span></div></div>`;
+  if (groups.length) h += `<div class="toolbar"><button class="primary" id="dlAll">전체 안내문 .txt로 저장</button></div>`;
+  groups.forEach(([school, ps], gi) => {
+    const se = ps.reduce((s, p) => s + p.result.findings.filter(f => f.sev === '오류').length, 0);
+    const sc = ps.reduce((s, p) => s + p.result.findings.filter(f => f.sev === '확인').length, 0);
+    h += `<section class="school"><h2>${esc(school)} <small>내신서 ${ps.length}건</small>
+      ${se ? `<span class="pill err">수정 ${se}</span>` : ''}${sc ? `<span class="pill chk">확인 ${sc}</span>` : ''}${!se && !sc ? '<span class="pill ok">이상 없음</span>' : ''}</h2><div class="body">`;
+    ps.forEach((p, pi) => {
+      const F = p.result.findings;
+      const e = F.filter(f => f.sev === '오류').length, c = F.filter(f => f.sev === '확인').length;
+      const nm = showName ? p.info.name : p.info.masked;
+      const order = { '오류': 0, '확인': 1, '통과': 2 };
+      const rows = [...F].sort((a, b) => order[a.sev] - order[b.sev]).map(f => `<tr class="${f.sev === '통과' ? 'pass' : ''}">
+        <td class="sev"><span class="pill ${f.sev === '오류' ? 'err' : f.sev === '확인' ? 'chk' : 'ok'}">${f.sev === '오류' ? '수정' : esc(f.sev)}</span></td>
+        <td>${esc(f.id)}</td><td>${esc(f.where)}</td><td>${esc(f.msg)}</td></tr>`).join('');
+      const b = p.parsed.basic;
+      const cr = p.result.corrected;
+      h += `<details class="person" ${e || c ? 'open' : ''}><summary><span class="nm">${esc(nm || '(성명 미확인)')}</span>
+        <span class="meta">${esc(p.info.pos)} · 전보사유 ${esc(p.info.reason || '-')} · ${esc(p.file)}${p.pages.length ? ` ${p.pages[0]}~${p.pages[p.pages.length - 1]}쪽` : ''}</span>
+        ${e ? `<span class="pill err">수정 ${e}</span>` : ''}${c ? `<span class="pill chk">확인 ${c}</span>` : ''}${!e && !c ? '<span class="pill ok">이상 없음</span>' : ''}</summary>
+        <div class="inner">
+        ${cr ? `<p style="margin:0 0 8px">바로잡으면 경력점 합계 <b>${cr.career.toFixed(2)}</b>점, 총점 <b>${cr.total.toFixed(3)}</b>점 (현재 ${cr.curCareer.toFixed(2)} / ${cr.curTotal != null ? cr.curTotal.toFixed(3) : '-'})</p>` : ''}
+        <div class="tbl"><table><thead><tr><th>결과</th><th>규칙</th><th>위치</th><th>내용</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <label class="pass-toggle"><input type="checkbox" class="showpass"> 통과한 항목도 보기</label>
+        <details class="data"><summary>읽어 들인 값 보기</summary><dl>
+          ${['대상자구분','전보사유','현임교','현임교근무기간','현임교근무년월','현임교급지','현임교구역','전임교','전임교근무기간','전임교근무년월','동일시군근무기간','동일시군근무년월','총교육경력','교직근속경력'].map(k => `<dt>${esc(k)}</dt><dd>${esc(b[k] || '-')}</dd>`).join('')}
+          <dt>경력 행</dt><dd>${p.parsed.career.rows.map(r => `${r.start ? r.start.str : '?'}~${r.end ? r.end.str : '?'} ${esc(r.ymText)} ${esc(r.gradeText)} 년${r.yearPt.toFixed(2)}/월${r.monPt.toFixed(2)}/계${r.total.toFixed(2)}`).join('<br>') || '-'}</dd>
+          <dt>가산점</dt><dd>${p.parsed.bonus.rows.map(r => `${esc(r.cat)} ${esc(r.item)} ${r.pt.toFixed(3)}`).join('<br>') || '-'}</dd>
+          <dt>희망지</dt><dd>${p.parsed.wish.map(w => `${w.no}. ${esc(w.school)}`).join(', ') || '-'}</dd>
+          <dt>총점</dt><dd>${p.parsed.grand.total != null ? p.parsed.grand.total.toFixed(3) : '-'} (상한적용 ${p.parsed.grand.cap != null ? p.parsed.grand.cap.toFixed(3) : '-'})</dd>
+        </dl><span>성명·주민등록번호·주소는 점검에 쓰지 않으며 화면에 표시하지 않습니다.</span></details>
+        </div></details>`;
+    });
+    const hc = headcountNote(school, ps);
+    h += `<div class="headcount">학교 내신 인원 점검(선택): 교사 현원 <input type="number" min="1" data-school="${esc(school)}" value="${esc(state.headcount[school] || '')}"> 명
+      ${hc ? (hc.over ? `<span class="warn">만기 제외 내신자 ${hc.applicants}명 · 한도 ${Math.floor(hc.limit)}명 초과</span>` : `<span>만기 제외 내신자 ${hc.applicants}명 · 한도 ${Math.floor(hc.limit)}명 이내</span>`) : ''}</div>`;
+    h += `<div class="msgbox"><h3>교감선생님께 보낼 안내문 <button data-copy="${gi}">복사</button></h3><textarea id="msg${gi}" spellcheck="false">${esc(schoolMessage(school, ps))}</textarea></div>`;
+    h += `</div></section>`;
+  });
+  $('#out').innerHTML = h;
+  document.querySelectorAll('.showpass').forEach(cb => cb.addEventListener('change', () => cb.closest('.inner').querySelector('.tbl').classList.toggle('showpass', cb.checked)));
+  document.querySelectorAll('[data-copy]').forEach(bt => bt.addEventListener('click', async () => {
+    const ta = document.getElementById('msg' + bt.dataset.copy);
+    try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand('copy'); }
+    bt.textContent = '복사됨'; setTimeout(() => bt.textContent = '복사', 1500);
+  }));
+  document.querySelectorAll('.headcount input').forEach(inp => inp.addEventListener('change', () => { state.headcount[inp.dataset.school] = inp.value; render(); }));
+  const dl = $('#dlAll');
+  if (dl) dl.addEventListener('click', () => {
+    const txt = groups.map(([s, ps], gi) => document.getElementById('msg' + gi).value).join('\n\n' + '='.repeat(40) + '\n\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/plain;charset=utf-8' }));
+    a.download = '전보내신서_점검_안내문.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+}
+
+const drop = $('#drop');
+$('#file').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
+window.addEventListener('dragover', e => e.preventDefault()); window.addEventListener('drop', e => e.preventDefault());
+$('#optCheck').addEventListener('change', render);
+$('#optName').addEventListener('change', render);
+$('#clear').addEventListener('click', () => { state.people = []; state.errors = []; state.headcount = {}; render(); });
+})();
+</script>
+</body>
+</html>
