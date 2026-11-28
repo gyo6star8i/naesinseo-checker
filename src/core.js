@@ -8,7 +8,7 @@ const CONFIG = {
   baseDate: '2027-02-28',          // 경력 산정 기준일
   careerFrom: '2022-03-01',        // 일반경력점 산정 시작(최근 5년)
   monthlyFromYear: 2026,           // 이 학년도부터 월평정점(근무월수환산점) 칸에 입력
-  expireMonths: { teacher: 60, vice: 36 }, // 현임교 근무상한(교사 5년, 교(원)감 3년)
+  expireMonths: 60,                // 교사 현임교 근무상한 5년 (점검 대상: 교사 내신서만)
   minMonthsForRegular: 12,         // 현임교 1년 미만은 정기 전보 내신 불가
   maxWish: { '희망': 4, '만기': 6, '조정': 6, '특례': 1 },
   gradeTable: {
@@ -294,7 +294,8 @@ function check(d) {
   const base = parseDate(CONFIG.baseDate);
   const careerFrom = parseDate(CONFIG.careerFrom);
   const pos = b['직위'] || '';
-  const isVice = /교감|원감/.test(pos);
+  if (/교감|원감|교장|원장/.test(pos))
+    add('대상', '확인', '전보기본사항 직위', `직위가 ‘${pos}’입니다. 이 점검기는 교사 내신서 기준이라 교(원)감 전보조서는 결과가 맞지 않을 수 있습니다.`);
   const reason = nz(b['전보사유']);
   const curSchool = b['현임교'] || '';
 
@@ -327,13 +328,17 @@ function check(d) {
   if (!a8bad) add('A8', '통과', '기본사항 기간·년월', '모두 일치');
   if (curR && dkey(curR.e) !== dkey(base)) add('A8', '확인', '전보기본사항 현임교근무기간', `현임교 근무기간 종료일이 ${curR.e.str}입니다. 기준일(${base.str})과 다릅니다.`);
   const tot = parseYM(b['총교육경력']), ten = parseYM(b['교직근속경력']);
-  if (tot != null && ten != null && ten > tot) add('A8', '확인', '전보기본사항', `교직근속경력(${ymStr(ten)})이 총교육경력(${ymStr(tot)})보다 깁니다.`);
+  // A23 총교육경력은 교직근속경력과 같은 값이어야 함(임용 전 경력이 있어도 교직근속경력 기준)
+  if (tot != null && ten != null) {
+    if (tot !== ten) add('A23', '오류', '전보기본사항 총교육경력', `총교육경력(${ymStr(tot)})과 교직근속경력(${ymStr(ten)})이 다릅니다. 임용 전 경력이 있더라도 총교육경력은 교직근속경력 값과 같게 입력해야 합니다.`, ymStr(ten));
+    else add('A23', '통과', '총교육경력', `교직근속경력과 일치(${ymStr(ten)})`);
+  } else if (!nz(b['총교육경력']) || !nz(b['교직근속경력'])) add('A23', '확인', '전보기본사항', '총교육경력 또는 교직근속경력 칸을 읽지 못했습니다. 두 값이 같은지 확인해 주세요.');
 
   // A10, A11 자격·만기
   const curM = curR ? monthsBetween(curR.s, curR.e) : null;
   if (curM != null) {
-    const lim = isVice ? CONFIG.expireMonths.vice : CONFIG.expireMonths.teacher;
-    const limTxt = isVice ? '3년' : '5년';
+    const lim = CONFIG.expireMonths;
+    const limTxt = `${lim / 12}년`;
     if (curM < CONFIG.minMonthsForRegular && /희망|만기/.test(reason))
       add('A10', '오류', '전보기본사항 전보사유', `현임교 근무가 ${ymStr(curM)}로 1년 미만이라 정기 전보(${b['전보사유']}) 내신 대상이 아닙니다(인사관리기준 제8조 ①). 특례·비정기 해당 여부를 확인해 주세요.`);
     else add('A10', '통과', '내신 자격', `현임교 ${ymStr(curM)}`);
@@ -434,9 +439,16 @@ function check(d) {
   const bs = d.bonus.sum;
   if (bs && bs.total != null && !eq(bs.total, bsum)) add('A17', '오류', '가산점 합계', `평정점 합은 ${fmt3(bsum)}점인데 합계가 ${fmt3(bs.total)}점으로 기재되어 있습니다.`);
   else if (bon.length) add('A17', '통과', '가산점 합계', fmt3(bsum));
-  const att = Object.keys(d.extra).filter(k => /첨부물/.test(k)).map(k => d.extra[k]).join(' ');
-  if (bon.length && !/확인서/.test(nz(att))) add('A19', '확인', '추가기본사항 첨부물', '가산점이 있으나 첨부물에 ‘특수경력점 및 가산점 확인서’가 보이지 않습니다.');
-  else if (bon.length) add('A19', '통과', '첨부물', '확인서 첨부');
+  // A19 첨부물: 확인서는 모든 교사 필수, 가산점이 있으면 대상자명부도 확인
+  const att = nz(Object.keys(d.extra).filter(k => /첨부물/.test(k)).map(k => d.extra[k]).join(' '));
+  if (!/가산점확인서/.test(att)) add('A19', '오류', '추가기본사항 첨부물1', '첨부물에 ‘특수경력점및가산점확인서1부’가 없습니다. 모든 내신자가 첨부하는 서식이므로 [수정]에서 첨부물1에 반드시 입력해 주세요.', '첨부물1: 특수경력점및가산점확인서1부');
+  else add('A19', '통과', '첨부물', '특수경력점및가산점확인서 입력');
+  if (bon.length) {
+    const roster = att.match(/대상자명부(\d*)부?/);
+    if (!roster) add('A19', '확인', '추가기본사항 첨부물', `가산점 항목(${bon.length}건)이 있으나 첨부물에 ‘특수경력점및가산점대상자명부○부’가 없습니다. 특수경력점이 없는 경우를 제외하고는 대상자명부를 첨부해야 하므로, [수정]에서 입력했는지 확인해 주세요.`, '첨부물2: 특수경력점및가산점대상자명부○부');
+    else if (roster[1] === '' || +roster[1] === 0) add('A19', '확인', '추가기본사항 첨부물', '‘특수경력점및가산점대상자명부’의 부수가 비어 있거나 0부입니다. 실제 첨부하는 부수를 입력했는지 확인해 주세요.');
+    else add('A19', '통과', '첨부물', `특수경력점및가산점대상자명부 ${roster[1]}부`);
+  }
 
   // A18 총점
   const careerCap = cs && cs.cap != null ? cs.cap : (cs && cs.total != null ? cs.total : sumRows);
