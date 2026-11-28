@@ -314,8 +314,11 @@ function check(d) {
     const tk = home.replace(/^(경상북도|경북|대구광역시|대구)\s*/, '').split(' ').filter(Boolean);
     const city = tk.length ? tk[0].replace(/(시|군)$/, '') : '';
     const dong = tk.length > 1 ? tk[tk.length - 1].replace(/\d+(가)?(동|읍|면|리)$|(동|읍|면|리)$/, '') : '';
+    if (city.length === 2 && dong.length > 2 && /^[가-힣]+$/.test(dong)) add('A24', '확인', '전보기본사항 생활근거지', `생활근거지의 동(읍·면) 이름이 두 자보다 깁니다(현재 입력: ‘${home}’). ‘구미 ○○’처럼 두 자로 쓰는 것이 원칙이므로 맞게 입력했는지 확인해 주세요.`);
+    else {
     const sug = city.length === 2 && dong.length === 2 ? `${city} ${dong}` : /^[가-힣]{4}$/.test(home) ? `${home.slice(0, 2)} ${home.slice(2)}` : null;
     add('A24', '오류', '전보기본사항 생활근거지', `생활근거지는 ‘구미 ○○’, ‘김천 ○○’처럼 시 이름 두 자와 동(읍·면) 이름 두 자로 입력해야 합니다${sug ? '' : '(시·동·읍·면 글자 없이)'}. 현재 입력: ‘${home}’`, sug || '시 두 자 + 동 두 자 (예: 구미 송정)');
+    }
   }
 
   // A1 현임교 급지
