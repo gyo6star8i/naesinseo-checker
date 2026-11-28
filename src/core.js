@@ -321,6 +321,13 @@ function check(d) {
     }
   }
 
+  // A25 만기 전보자는 유보/하처 칸에 하처가 표시
+  if (reason.includes('만기')) {
+    const hc = (b['유보/하처'] || '').trim();
+    if (!/하처/.test(nz(hc))) add('A25', '오류', '전보기본사항 유보/하처', `전보사유가 ‘만기’인데 유보/하처 칸이 ${hc ? `‘${hc}’로 되어 있습니다` : '비어 있습니다'}. 만기 전보자는 ‘하처가’로 표시해야 합니다.`, '하처가');
+    else add('A25', '통과', '유보/하처', hc);
+  }
+
   // A1 현임교 급지
   const g0 = baseGrade(curSchool), gw = parseGrade(b['현임교급지']);
   if (curSchool) {
