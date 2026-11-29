@@ -59,6 +59,7 @@ svg{display:block}
 .drop:hover .ico,.drop.over .ico{transform:translateY(-3px)}
 .drop strong{font-size:24px;font-weight:600;letter-spacing:-.025em}
 .drop .hint{font-size:15px;color:var(--sub)}
+.drop .note{font-size:13px;line-height:1.5;color:var(--sub);max-width:44em;margin-top:-2px;word-break:keep-all}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:500;line-height:1;letter-spacing:-.01em;cursor:pointer;border:0;border-radius:980px;padding:11px 20px;background:var(--field);color:var(--ink);transition:background .2s,transform .15s,opacity .2s;white-space:nowrap}
 .btn:hover{background:var(--line)}
 .btn:active{transform:scale(.97)}
@@ -224,6 +225,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
   <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9.5 13.5L12 11l2.5 2.5"/></svg></span>
   <strong>전보내신서 PDF를 끌어다 놓으세요</strong>
   <span class="hint">여러 파일, 여러 명이 묶인 PDF 모두 가능합니다</span>
+  <span class="note">내신서 파일에 보안이 걸린 경우 인식이 안될 수 있습니다.<br>해당 파일을 실행한 상태에서 끌어다 놓으세요.</span>
   <span class="btn primary">PDF 선택</span>
 </label>
 <div class="opts rise" style="--d:.3s">
