@@ -343,19 +343,21 @@ function schoolKey(name) {
   let n = nz(name).replace(/^경상북도/, '');
   if (/교육지원청|Wee센터|특수교육지원센터/.test(n)) return { key: n, office: true };
   n = n.replace(/\(.*?\)/g, '');
-  if (/병설유치원$/.test(n)) return { key: n.replace(/초등학교병설유치원$/, '') + '병설유', kinder: true };
+  // 병설유치원은 급지표에서 초등학교와 같은 이름으로 찾음 (구미초등학교병설유치원 → '구미')
+  if (/병설유(치원)?$/.test(n)) { const el = n.replace(/(초등학교|초)?병설유(치원)?$/, ''); return { key: el + '병설유', grade: el, kinder: true }; }
   if (/유치원$/.test(n)) return { key: n.replace(/유치원$/, '') + '유' };
   return { key: n.replace(/초등학교$|초$/, '') };
 }
 function baseGrade(name) {
   const k = schoolKey(name);
   if (k.office) return 5;
-  for (const g of Object.keys(CONFIG.gradeTable)) if (CONFIG.gradeTable[g].includes(k.key)) return +g;
+  const gk = k.grade || k.key;
+  for (const g of Object.keys(CONFIG.gradeTable)) if (CONFIG.gradeTable[g].includes(gk)) return +g;
   return null;
 }
 function gradeFor(name, ay) {
   const k = schoolKey(name);
-  const h = CONFIG.gradeHistory[k.key];
+  const h = CONFIG.gradeHistory[k.grade || k.key];
   if (h && h[ay] != null) return h[ay];
   return baseGrade(name);
 }
@@ -538,6 +540,39 @@ function parseDocument(doc) {
 }
 
 /* ================= 점검 규칙 ================= */
+/* A24 생활근거지 형식: "시 두 자 + 공백 + 동(읍·면) 두 자" (예: 구미 송정, 김천 율곡).
+   대구는 NEIS가 "대구 + 구·군"으로 적으므로(예: 대구 수성, 대구 북구, 대구 달서구) 대구 구·군 이름이면 통과. */
+const DAEGU_GU = ['중', '동', '서', '남', '북', '수성', '달서', '달성', '군위'];
+function checkHome(raw) {
+  const out = [];
+  const add = (sev, where, msg, fix) => out.push({ sev, where, msg, fix });
+  const home = (raw || '').trim().replace(/\s+/g, ' ');
+  const dg = home.match(/^대구(광역시|시)? ?([가-힣]+?)(구|군)?$/);
+  if (dg && DAEGU_GU.includes(dg[2])) {
+    if (!dg[1] && home.includes(' ')) add('통과', '생활근거지', home);
+    else add('오류', '전보기본사항 생활근거지', `생활근거지는 ‘대구 수성’, ‘대구 북구’처럼 ‘대구’와 구·군 이름을 띄어 입력해 주세요. 현재 입력: ‘${home}’`, `대구 ${dg[2]}${dg[3] || ''}`);
+    return out;
+  }
+  if (/^대구(광역시|시)?( |$)/.test(home)) {
+    add('오류', '전보기본사항 생활근거지', `생활근거지가 대구이면 ‘대구 수성’, ‘대구 북구’, ‘대구 달서’처럼 ‘대구’ 뒤에 구·군 이름(중·동·서·남·북·수성·달서·달성·군위)을 입력해 주세요. 현재 입력: ‘${home}’`, '대구 + 구·군 (예: 대구 수성)');
+    return out;
+  }
+  if (!home) add('오류', '전보기본사항 생활근거지', '생활근거지 칸이 비어 있습니다. ‘구미 ○○’처럼 시와 동 이름 두 자로 입력해 주세요.');
+  else if (/^[가-힣]{2} [가-힣]{2}$/.test(home) && !/[시군구]$/.test(home.split(' ')[0])) add('통과', '생활근거지', home);
+  else {
+    const tk = home.replace(/^(경상북도|경북|대구광역시|대구)\s*/, '').split(' ').filter(Boolean);
+    const city = tk.length ? tk[0].replace(/(시|군)$/, '') : '';
+    const dong = tk.length > 1 ? tk[tk.length - 1].replace(/\d+(가)?(동|읍|면|리)$|(동|읍|면|리)$/, '') : '';
+    if (city.length === 2 && dong.length > 2 && /^[가-힣]+$/.test(dong)) add('확인', '전보기본사항 생활근거지', `생활근거지의 동(읍·면) 이름이 두 자보다 깁니다(현재 입력: ‘${home}’). ‘구미 ○○’처럼 두 자로 쓰는 것이 원칙이므로 맞게 입력했는지 확인해 주세요.`);
+    else {
+    const sug = city.length === 2 && dong.length === 2 ? `${city} ${dong}` : /^[가-힣]{4}$/.test(home) ? `${home.slice(0, 2)} ${home.slice(2)}` : null;
+    add('오류', '전보기본사항 생활근거지', `생활근거지는 ‘구미 ○○’, ‘김천 ○○’처럼 시 이름 두 자와 동(읍·면) 이름 두 자로 입력해야 합니다${sug ? '' : '(시·동·읍·면 글자 없이)'}. 현재 입력: ‘${home}’`, sug || '시 두 자 + 동 두 자 (예: 구미 송정)');
+    }
+  }
+
+  return out;
+}
+
 function check(d) {
   const F = [];  // {id, sev:'오류'|'확인'|'통과', where, msg, fix?}
   const add = (id, sev, where, msg, fix) => F.push({ id, sev, where, msg, fix });
@@ -557,20 +592,8 @@ function check(d) {
   if (reason && !CONFIG.validReasons.some(v => reason.includes(v)))
     add('필수', '확인', '전보기본사항', `전보사유 ‘${b['전보사유']}’가 일반적인 내신 종별(만기·희망·특례·조정·기타)과 다릅니다.`);
 
-  // A24 생활근거지 형식: "시 두 자 + 공백 + 동(읍·면) 두 자" (예: 구미 송정, 김천 율곡)
-  const home = (b['생활근거지'] || '').trim().replace(/\s+/g, ' ');
-  if (!home) add('A24', '오류', '전보기본사항 생활근거지', '생활근거지 칸이 비어 있습니다. ‘구미 ○○’처럼 시와 동 이름 두 자로 입력해 주세요.');
-  else if (/^[가-힣]{2} [가-힣]{2}$/.test(home) && !/[시군구]$/.test(home.split(' ')[0])) add('A24', '통과', '생활근거지', home);
-  else {
-    const tk = home.replace(/^(경상북도|경북|대구광역시|대구)\s*/, '').split(' ').filter(Boolean);
-    const city = tk.length ? tk[0].replace(/(시|군)$/, '') : '';
-    const dong = tk.length > 1 ? tk[tk.length - 1].replace(/\d+(가)?(동|읍|면|리)$|(동|읍|면|리)$/, '') : '';
-    if (city.length === 2 && dong.length > 2 && /^[가-힣]+$/.test(dong)) add('A24', '확인', '전보기본사항 생활근거지', `생활근거지의 동(읍·면) 이름이 두 자보다 깁니다(현재 입력: ‘${home}’). ‘구미 ○○’처럼 두 자로 쓰는 것이 원칙이므로 맞게 입력했는지 확인해 주세요.`);
-    else {
-    const sug = city.length === 2 && dong.length === 2 ? `${city} ${dong}` : /^[가-힣]{4}$/.test(home) ? `${home.slice(0, 2)} ${home.slice(2)}` : null;
-    add('A24', '오류', '전보기본사항 생활근거지', `생활근거지는 ‘구미 ○○’, ‘김천 ○○’처럼 시 이름 두 자와 동(읍·면) 이름 두 자로 입력해야 합니다${sug ? '' : '(시·동·읍·면 글자 없이)'}. 현재 입력: ‘${home}’`, sug || '시 두 자 + 동 두 자 (예: 구미 송정)');
-    }
-  }
+  // A24 생활근거지 형식
+  checkHome(b['생활근거지']).forEach(f => add('A24', f.sev, f.where, f.msg, f.fix));
 
   // A25 만기 전보자는 유보/하처 칸에 하처가 표시
   if (reason.includes('만기')) {
@@ -826,7 +849,7 @@ function buildMessage(schoolName, people, opt) {
   return `${schoolName} 교감선생님께\n\n안녕하십니까. 귀교에서 제출하신 ${CONFIG.title} 내신서를 점검한 결과, 아래와 같이 ${cnt}이 있어 안내드립니다.\n\n${blocks.join('\n')}\n[수정] 항목은 NEIS에서 해당 내용을 수정하신 뒤, 수정된 전보조서와 명부를 다시 제출해 주시기 바랍니다.${nChk ? '\n[확인] 항목은 내용을 확인하시어 이상이 없으면 회신만 주셔도 됩니다.' : ''}\n\n감사합니다.`;
 }
 
-const api = { CONFIG, splitDocuments, parseDocument, check, person, buildMessage, monthsBetween, parseDate, round1, maskName, baseGrade, schoolKey };
+const api = { CONFIG, splitDocuments, parseDocument, check, checkHome, person, buildMessage, monthsBetween, parseDate, round1, maskName, baseGrade, schoolKey };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NaesinCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
