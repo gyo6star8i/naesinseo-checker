@@ -380,7 +380,7 @@ function render(animate) {
   const groups = groupBySchool();
   let h = state.errors.map(e => `<div class="filerr">${ICON.warn}<span>${esc(e)}</span></div>`).join('');
   if (state.people.length) {
-    h += `<div class="res-head"><h2>점검 결과.</h2>${groups.length ? `<div class="toolbar"><button class="btn primary" id="dlAll"><button class="btn" id="printAll">${ICON.print}인쇄</button><button class="btn primary" id="dlAll">${ICON.down}결과 저장 (.txt)</button></div>` : ''}</div>`;
+    h += `<div class="res-head"><h2>점검 결과.</h2>${groups.length ? `<div class="toolbar"><button class="btn" id="printAll">${ICON.print}인쇄</button><button class="btn primary" id="dlAll">${ICON.down}결과 저장 (.txt)</button></div>` : ''}</div>`;
     h += `<div class="summary">
       <div class="stat" style="--d:.05s"><b>${groups.length}</b><span>학교</span></div>
       <div class="stat" style="--d:.1s"><b>${state.people.length}</b><span>내신서</span></div>
