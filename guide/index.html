@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta name="color-scheme" content="light dark">
+<title>관내 전보내신서 작성 가이드</title>
+<style>
+:root{
+  --bg:#f5f5f7;--bg2:#fbfbfd;--card:#ffffff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.05);
+  --accent:#0071e3;--accent-h:#0077ed;--accent-soft:rgba(0,113,227,.08);--link:#0066cc;
+  --err:#e30000;--err-soft:rgba(227,0,0,.07);--chk:#b25000;--chk-soft:rgba(255,149,0,.12);--ok:#1d8a3a;--ok-soft:rgba(52,199,89,.12);
+  --field:#f5f5f7;--nav:rgba(251,251,253,.78);--shadow:0 2px 6px rgba(0,0,0,.03),0 12px 32px rgba(0,0,0,.06);--shadow-h:0 4px 12px rgba(0,0,0,.05),0 20px 48px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#000;--bg2:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--faint:#86868b;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);
+  --accent:#2997ff;--accent-h:#47a6ff;--accent-soft:rgba(41,151,255,.14);--link:#2997ff;
+  --err:#ff6961;--err-soft:rgba(255,105,97,.14);--chk:#ffb340;--chk-soft:rgba(255,179,64,.14);--ok:#30d158;--ok-soft:rgba(48,209,88,.14);
+  --field:#2c2c2e;--nav:rgba(22,22,23,.78);--shadow:0 0 0 1px rgba(255,255,255,.06);--shadow-h:0 0 0 1px rgba(255,255,255,.12),0 20px 48px rgba(0,0,0,.5);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+svg{display:block}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* 상단 바 */
+.gnav{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2)}
+.gnav .wrap{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.brand svg{color:var(--accent)}
+.toc{position:sticky;top:48px;z-index:9;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);padding:6px 12px;border-radius:980px;transition:background .2s,color .2s}
+.toc a:hover{text-decoration:none;background:var(--field);color:var(--ink)}
+.toc a.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:500;line-height:1;letter-spacing:-.01em;cursor:pointer;border:0;border-radius:980px;padding:11px 20px;background:var(--field);color:var(--ink);transition:background .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--line);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-h)}
+.btn.sm{font-size:13px;padding:7px 14px}
+
+/* 히어로 */
+.hero{text-align:center;padding:88px 0 40px}
+.eyebrow{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--accent)}
+.hero h1{margin:0;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:-.035em}
+.hero .lede{max-width:660px;margin:20px auto 0;font-size:21px;line-height:1.45;color:var(--sub);letter-spacing:-.015em}
+.hero .ver{margin:16px 0 0;font-size:13px;color:var(--faint)}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+/* 핵심 숫자 */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0}
+.stat{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow)}
+.stat b{display:block;white-space:nowrap;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:18px;font-weight:600;margin-left:2px}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--sub);line-height:1.45}
+
+/* 섹션 */
+section{padding-top:96px}
+.sec-h{margin:0 0 28px}
+.sec-h .eyebrow{font-size:15px;margin-bottom:6px}
+.sec-h h2{margin:0;font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.03em}
+.sec-h p{margin:12px 0 0;font-size:19px;color:var(--sub);max-width:680px;line-height:1.5}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:32px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:18px;padding:16px 20px;margin:0 0 20px;font-size:15px;line-height:1.55}
+.notice svg{flex:none;color:var(--accent);margin-top:2px}
+.notice.warn{background:var(--chk-soft)}.notice.warn svg{color:var(--chk)}
+
+/* 단계 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;background:var(--card);border-radius:22px;padding:24px 26px;box-shadow:var(--shadow)}
+.step .no{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.step h3{margin:2px 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.step p{margin:0;color:var(--sub);font-size:15.5px}
+.step ul{margin:10px 0 0;padding-left:18px;font-size:15.5px;color:var(--ink)}
+.step li{margin:4px 0}
+
+/* 항목별 아코디언 */
+.acc{background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.item{border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:22px 30px;transition:background .2s}
+.item>summary:hover{background:var(--bg2)}
+.item>summary::-webkit-details-marker{display:none}
+.item .ix{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--field);font-size:14px;font-weight:700;color:var(--sub)}
+.item .tt{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.item .ds{display:block;font-size:14px;color:var(--sub);font-weight:400;margin-top:2px}
+.item .chev{margin-left:auto;color:var(--faint);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.item[open] .chev{transform:rotate(90deg)}
+.item .inner{padding:0 30px 28px 78px}
+.item[open] .inner{animation:fade .35s ease both}
+
+.rows{display:grid;gap:0;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 18px;border-top:1px solid var(--line2);font-size:15.5px}
+.row:first-child{border-top:0}
+.row dt{font-weight:600;color:var(--ink)}
+.row dd{margin:0;color:var(--sub)}
+.row dd b{color:var(--ink);font-weight:600}
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;line-height:1;border-radius:980px;padding:4px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.err{background:var(--err-soft);color:var(--err)}.tag.chk{background:var(--chk-soft);color:var(--chk)}.tag.new{background:var(--accent-soft);color:var(--accent)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--field);padding:1px 6px;border-radius:6px;color:var(--ink)}
+
+/* 자주 틀리는 항목 */
+.mist{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mi{background:var(--card);border-radius:22px;padding:26px 26px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.mi .where{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 6px}
+.mi h3{margin:0 0 14px;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:baseline;font-size:15px;margin-top:auto}
+.ex .k{font-size:12px;font-weight:700;border-radius:980px;padding:4px 9px;line-height:1;white-space:nowrap}
+.ex .k.x{background:var(--err-soft);color:var(--err)}.ex .k.o{background:var(--ok-soft);color:var(--ok)}
+.ex .v{color:var(--ink)}
+.ex .v s{color:var(--sub);text-decoration-color:var(--err)}
+.mi p{margin:12px 0 0;font-size:14px;color:var(--sub);line-height:1.5}
+
+/* 표 */
+.tbl{overflow-x:auto;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line2)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:12px 16px;text-align:left;vertical-align:top}
+th{color:var(--faint);font-size:12px;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{border-top:1px solid var(--line2)}
+tbody tr:first-child td{border-top:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.g{font-weight:700;white-space:nowrap}
+.hl{background:var(--accent-soft);font-weight:600;color:var(--ink)}
+
+/* 계산기 */
+.calc{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;align-items:stretch}
+.fld{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.fld label{font-size:13px;font-weight:600;color:var(--sub)}
+.fld select,.fld input{font:inherit;font-size:22px;font-weight:600;padding:10px 12px;border:0;border-radius:12px;background:var(--field);color:var(--ink);width:100%;appearance:none;-webkit-appearance:none}
+.fld select:focus,.fld input:focus{outline:2px solid var(--accent);outline-offset:0}
+.res{background:var(--ink);color:var(--bg);border-radius:22px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center}
+.res span{font-size:13px;opacity:.7}
+.res b{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res em{font-style:normal;font-size:14px;opacity:.8;margin-top:4px}
+
+/* 체크리스트 */
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk label{display:flex;gap:16px;align-items:center;padding:16px 4px;cursor:pointer;font-size:16px}
+.chk label span{flex:1;transition:color .2s}
+.chk input:checked+span{color:var(--faint)}
+.sw{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:42px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .25s}
+.sw::before{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw:checked{background:var(--ok)}
+.sw:checked::before{transform:translateX(16px)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 8px}
+.prog b{font-size:15px}
+.bar{flex:1 1 200px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.done-msg{display:none;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--ok-soft);color:var(--ok);font-weight:600;font-size:15.5px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.done-msg.on{display:flex}
+
+footer{margin:110px 0 0;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;line-height:1.6}
+footer b{display:block;color:var(--sub);font-size:12px;font-weight:600;margin-bottom:8px}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+footer li{padding-left:14px;position:relative}
+footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .gnav,.toc,.hero .cta,.calc,#calc,footer,.chev,.prog,.done-msg{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 12px}.hero h1{font-size:26px}.hero .lede{font-size:13px}
+  section{padding-top:22px;break-inside:auto}.sec-h h2{font-size:20px}.sec-h p{font-size:13px}
+  .card,.step,.acc,.mi,.stat{box-shadow:none;border:1px solid #ccc}
+  .item .inner{display:block!important;padding:0 16px 14px}
+  details.item>*:not(summary){display:block}
+  .mist,.keys{gap:8px}
+  .rise{animation:none!important}
+}
+@media (max-width:860px){.hero h1{font-size:44px}.keys{grid-template-columns:repeat(2,1fr)}.mist{grid-template-columns:1fr}.calc{grid-template-columns:1fr 1fr}.calc .res{grid-column:1/-1}}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:56px 0 28px}.hero h1{font-size:34px}.hero .lede{font-size:17px}
+  section{padding-top:72px}
+  .sec-h h2{font-size:30px}.sec-h p{font-size:17px}
+  .stat{padding:18px}.stat b{font-size:28px}
+  .step{grid-template-columns:1fr;gap:12px;padding:22px 20px}
+  .item>summary{padding:18px 18px}.item .inner{padding:0 18px 22px}
+  .row{grid-template-columns:1fr;gap:4px}
+  .card{padding:22px 18px;border-radius:22px}.acc{border-radius:22px}
+  .calc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="gnav"><div class="wrap">
+  <span class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M9 7.5h6M9 11h4"/></svg>전보내신서 작성 가이드</span>
+  <a class="btn sm" href="../">자가 점검기 열기</a>
+</div></nav>
+<nav class="toc" aria-label="목차"><div class="wrap">
+  <a href="#keys">한눈에 보기</a>
+  <a href="#steps">작성 순서</a>
+  <a href="#fields">항목별 요령</a>
+  <a href="#mistakes">자주 틀리는 곳</a>
+  <a href="#career">경력점 계산</a>
+  <a href="#docs">제출 서류</a>
+  <a href="#final">제출 전 확인</a>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+  <p class="eyebrow rise">관내 전보내신서 작성 가이드</p>
+  <h1 class="rise" style="--d:.06s">한 번에 맞게,<br>처음부터 바르게.</h1>
+  <p class="lede rise" style="--d:.12s">NEIS에서 교사 전보내신서를 작성하는 순서와 칸마다 무엇을 넣어야 하는지, 해마다 자주 틀리는 곳을 한 화면에 모았습니다.</p>
+  <p class="ver rise" style="--d:.18s">기준: 2027. 3. 1.자 시행 교육공무원(유·초등) 인사관리기준 및 실무요령 · 구미교육지원청 관내 전보</p>
+  <div class="cta rise" style="--d:.24s"><a class="btn primary" href="#steps">작성 순서 보기</a><a class="btn" href="#mistakes">자주 틀리는 곳</a></div>
+</header>
+
+<div class="keys" id="keys">
+  <div class="stat rise" style="--d:.3s"><b>2027. 2. 28.</b><span>전보 조서 작성 기준일. 모든 기간은 이날까지 계산합니다.</span></div>
+  <div class="stat rise" style="--d:.34s"><b>최근 5<small>년</small></b><span>경력점은 현임교 최근 5년(2022. 3. 1.~) 경력만 넣습니다.</span></div>
+  <div class="stat rise" style="--d:.38s"><b>월평정점</b><span>2026. 3. 1. 이후 근무분은 근무월수환산점 칸에 입력합니다.</span></div>
+  <div class="stat rise" style="--d:.42s"><b>4 · 6 · 1<small>교</small></b><span>희망학교 수. 일반 희망 4교, 만기·정원조정 6교, 특례 1교.</span></div>
+</div>
+
+<!-- 1. 작성 순서 -->
+<section id="steps">
+  <div class="sec-h">
+    <p class="eyebrow">1단계부터 차례대로</p>
+    <h2>NEIS 작성 순서</h2>
+    <p>내신서는 위에서 아래로 한 칸씩 채운 뒤 마지막에 ‘마감’과 ‘제출’을 해야 끝납니다. 저장만 하고 마감하지 않으면 제출되지 않습니다.</p>
+  </div>
+  <div class="notice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><div>NEIS 메뉴 화면 캡처 안내는 준비 중입니다. 지금은 내신서 출력 양식의 칸 순서를 기준으로 안내합니다.</div></div>
+  <ol class="steps">
+    <li class="step"><span class="no">1</span><div><h3>개요 설정과 내신 종류 선택</h3><p>전보 종류에서 해당 사항을 고릅니다. 만기·희망·특례·유예·정원조정(조정희망·조정조정)·비정기·기타 중 하나입니다.</p>
+      <ul><li>학교근무 만기자는 타 시군·타 시도 전보를 희망해도 <b>관내 전보 내신을 함께</b> 해야 합니다.</li>
+      <li>정원 감축으로 조정 대상이면서 희망 전보도 원하면 <b>‘조정(희망)’</b>, 조정 전보만이면 <b>‘조정(조정)’</b>입니다. ‘조정(조정)’은 조정 사유가 없어지면 본교에 남습니다.</li>
+      <li>만기자가 유예·특례를 신청할 때는 유예·특례 내신조서를 <b>먼저</b> 작성·출력한 뒤 만기 내신조서를 다시 작성해 출력·저장합니다.</li></ul></div></li>
+    <li class="step"><span class="no">2</span><div><h3>전보기본사항</h3><p>인적사항은 자동으로 불러오고, 생활근거지·전보사유·경력·현임교/전임교 정보를 확인하고 채웁니다. 자세한 칸별 요령은 아래 ‘항목별 요령’을 보세요.</p></div></li>
+    <li class="step"><span class="no">3</span><div><h3>추가기본사항(참고사항·첨부물)</h3><p>첨부물1에 <b>특수경력점및가산점확인서1부</b>를 모든 내신자가 입력합니다. 가산점이 있으면 대상자명부, 특례면 특례 증빙서류도 적습니다.</p></div></li>
+    <li class="step"><span class="no">4</span><div><h3>유예 및 특례신청</h3><p>해당자만 작성합니다. 사유를 고르면 사유설명과 학교장의견까지 모두 채워야 합니다.</p></div></li>
+    <li class="step"><span class="no">5</span><div><h3>근무경력환산점</h3><p>현임교의 최근 5년 경력만 학년도별로 행을 나누어 입력합니다. 2026학년도 근무분은 <b>근무월수환산점(월평정점)</b> 칸입니다.</p></div></li>
+    <li class="step"><span class="no">6</span><div><h3>가산점</h3><p>현임교 최근 5년 안의 실적만 넣습니다. 포상점은 가장 유리한 1종만, 포상점과 연구실적점은 둘 중 하나만 인정됩니다.</p></div></li>
+    <li class="step"><span class="no">7</span><div><h3>근무희망지</h3><p>희망순번 1번부터 차례로 관내 학교를 적습니다. 현임교나 같은 학교를 두 번 쓰면 안 됩니다.</p></div></li>
+    <li class="step"><span class="no">8</span><div><h3>PDF 저장 → 자가 점검 → 마감·제출</h3><p>내신서를 PDF로 저장해 <a href="../">자가 점검기</a>에 올려 보고, 고칠 곳이 없으면 NEIS에서 <b>‘마감’</b>하고 <b>‘제출’</b>합니다. 출력물은 내신자가 확인란에 날인해 제출합니다.</p></div></li>
+  </ol>
+</section>
+
+<!-- 2. 항목별 요령 -->
+<section id="fields">
+  <div class="sec-h">
+    <p class="eyebrow">칸마다 무엇을 넣나요</p>
+    <h2>항목별 작성 요령</h2>
+    <p>항목을 눌러 펼쳐 보세요. <span class="tag err">수정</span>은 틀리면 반드시 고쳐야 하는 곳, <span class="tag chk">확인</span>은 사유가 있을 수 있어 다시 볼 곳입니다.</p>
+  </div>
+  <div class="acc">
+    <details class="item" open>
+      <summary><span class="ix">1</span><span><span class="tt">전보기본사항</span><span class="ds">생활근거지 · 전보사유 · 경력 · 현임교 급지</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner"><dl class="rows">
+        <div class="row"><dt>생활근거지<span class="tag err">수정</span></dt><dd>시 이름 두 자 + 띄어쓰기 + 동(읍·면) 이름 두 자. 예: <code>구미 송정</code>, <code>김천 신음</code>. ‘시’, ‘동’ 글자는 뺍니다. 대구는 <code>대구 수성</code>, <code>대구 북구</code>처럼 구·군 이름을 씁니다(‘대구광역시’ 금지).</dd></div>
+        <div class="row"><dt>전보사유</dt><dd>만기·희망·특례·조정·기타 등. 현임교 근무가 <b>1년 미만</b>이면 정기 전보 내신을 할 수 없습니다. 근무상한(5년)에 도달했으면 만기 또는 유예 대상인지 확인합니다.</dd></div>
+        <div class="row"><dt>총교육경력<span class="tag err">수정</span></dt><dd><b>교직근속경력과 같은 값</b>으로 입력합니다. 임용 전 경력이 있어 두 값이 다르면 교직근속경력 값으로 맞춥니다.</dd></div>
+        <div class="row"><dt>교직근속경력</dt><dd>정규교사 임용일(이어지는 기간제 경력 포함)부터 기산하고 병역휴직·육아휴직·파견은 포함합니다. 질병휴직 등 기타 휴직·정직·직위해제 기간은 뺍니다.</dd></div>
+        <div class="row"><dt>유보/하처<span class="tag err">수정</span></dt><dd>전보사유가 <b>만기</b>면 <code>하처가</code>를 반드시 표시합니다. 징계·유임 곤란자(‘기타’)도 희망학교 없이 ‘하처가’로 씁니다.</dd></div>
+        <div class="row"><dt>현임교·전임교 근무기간</dt><dd>현임교 근무기간은 기준일 <b>2027. 2. 28.</b>까지. 기간과 ‘근무년월’(예: <code>2년 0월</code>)이 서로 맞아야 합니다. 기간은 역법(민법 제160조)으로 계산하고 1개월 미만은 버립니다.</dd></div>
+        <div class="row"><dt>현임교급지<span class="tag err">수정</span></dt><dd>인사급지표의 급지와 같아야 합니다. 최근 급지가 바뀐 학교(구미오산·문장·구미문성·구미인덕·구미신당)는 아래 <a href="#career">급지 변경표</a>를 보세요.</dd></div>
+        <div class="row"><dt>예/아니오 칸</dt><dd>순회교사희망여부·특수학급교사여부·승진후보자명부는 ‘예’ 또는 ‘아니오’로만 고릅니다. 승진후보자명부는 실제 등재 여부를 확인합니다.</dd></div>
+      </dl></div>
+    </details>
+    <details class="item">
+      <summary><span class="ix">2</span><span><span class="tt">추가기본사항</span><span class="ds">참고사항 · 첨부물1~5</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner"><dl class="rows">
+        <div class="row"><dt>첨부물1<span class="tag err">수정</span></dt><dd>모든 내신자: <code>특수경력점및가산점확인서1부</code></dd></div>
+        <div class="row"><dt>첨부물2<span class="tag chk">확인</span></dt><dd>가산점 항목이 있으면 <code>특수경력점및가산점대상자명부N부</code>(실제 부수). 특수경력점이 없으면 제외합니다.</dd></div>
+        <div class="row"><dt>특례 증빙<span class="tag chk">확인</span></dt><dd>특례 신청자는 기본 붙임서류 외에 특례 사유를 증명하는 서류를 첨부물 칸에 적습니다(인사관리기준 제9조).</dd></div>
+        <div class="row"><dt>참고사항</dt><dd>타시군내신·부부(형제)동시내신이면 배우자 성명(예: <code>배우자(○○초, 성명)</code>), 만기자 특례내신이면 「특례동시」, 타시도란은 「내신시도명」을 적습니다.</dd></div>
+      </dl></div>
+    </details>
+    <details class="item">
+      <summary><span class="ix">3</span><span><span class="tt">유예 및 특례신청</span><span class="ds">해당자만 작성</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner"><dl class="rows">
+        <div class="row"><dt>유예<span class="tag err">수정</span></dt><dd>유예사유를 골랐으면 <b>유예사유설명</b>과 <b>학교장의견</b>을 모두 채웁니다. 별도로 서식2를 제출합니다.</dd></div>
+        <div class="row"><dt>특례<span class="tag err">수정</span></dt><dd>전보사유가 특례면 특례사유·특례사유설명·학교장의견을 모두 채우고, 희망학교는 <b>1교만</b> 씁니다. 서식4·5를 제출합니다.</dd></div>
+        <div class="row"><dt>부양 증빙</dt><dd>‘실제로 부양하고 있는 교사’ 증빙(부양자 포함 가족 주민등록)은 <b>2026. 2. 28. 이전</b> 것이어야 하며 인사위원회에서 심의합니다.</dd></div>
+      </dl></div>
+    </details>
+    <details class="item">
+      <summary><span class="ix">4</span><span><span class="tt">근무경력환산점</span><span class="ds">현임교 최근 5년 · 학년도별 행 · 월평정점</span><span class="tag new">2026 변경</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner"><dl class="rows">
+        <div class="row"><dt>넣는 범위<span class="tag err">수정</span></dt><dd><b>현임교</b>의 2022. 3. 1.~2027. 2. 28. 경력만. 전임교 경력 행은 넣지 않습니다. 현임교에 2022. 3. 1. 이후 왔다면 부임일부터 입력합니다.</dd></div>
+        <div class="row"><dt>행 나누기<span class="tag err">수정</span></dt><dd>학교 급지가 바뀐 해가 있으면 학년도별로 행을 나눠 그해 급지를 적용합니다. 2026. 3. 1. 전후 기간은 <b>한 행에 합치지 않습니다</b>.</dd></div>
+        <div class="row"><dt>2026. 3. 1. 이후<span class="tag err">수정</span></dt><dd>2026학년도 근무분은 <b>근무월수환산점(월평정점)</b> 칸에 입력합니다. 년평정점 칸에 넣거나 0.00으로 두면 오류입니다.</dd></div>
+        <div class="row"><dt>2026. 2. 28. 이전</dt><dd>2025학년도까지 근무분은 <b>근무년수환산점(년평정점)</b> 칸에 입력합니다.</dd></div>
+        <div class="row"><dt>년월수·총점</dt><dd>년월수는 근무기간과 일치해야 하고, 행 총점 = 년수환산점 + 월수환산점, 합계 = 행 총점의 합입니다.</dd></div>
+        <div class="row"><dt>빼는 기간<span class="tag chk">확인</span></dt><dd>휴직(병역·육아·노조전임·국제기구·재외 국민교육기관·외국 기관 고용은 유리하게 처리), 임용 제한 경력, 직위해제 기간. 행 사이 공백이 있으면 사유를 확인합니다.</dd></div>
+        <div class="row"><dt>근평점</dt><dd>내신서에 <b>기록하지 않습니다</b>.</dd></div>
+      </dl></div>
+    </details>
+    <details class="item">
+      <summary><span class="ix">5</span><span><span class="tt">가산점</span><span class="ds">포상점 · 연구실적점 · 상한</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner">
+        <div class="tbl" style="margin-bottom:14px"><table>
+          <thead><tr><th>포상 종류</th><th>평정점</th></tr></thead>
+          <tbody>
+            <tr><td>훈장·포장·대통령·국무총리·모범공무원</td><td class="n">2.5점</td></tr>
+            <tr><td>장관(교육부)·대학교총장·중앙교육연수원·국립특수교육원</td><td class="n">2.0점</td></tr>
+            <tr><td>교육감·도지사·시장</td><td class="n">1.5점</td></tr>
+            <tr><td>교육장·연수원장·직속기관장</td><td class="n">1.0점</td></tr>
+          </tbody></table></div>
+        <dl class="rows">
+          <div class="row"><dt>포상점<span class="tag err">수정</span></dt><dd>가장 유리한 <b>1종만</b> 입력합니다. 포상점과 연구실적점은 중복되지 않으니 유리한 것 하나만 넣습니다.</dd></div>
+          <div class="row"><dt>구분별 상한</dt><dd>포상점 2.5 · 연구실적점 5 · 특수경력점 4 · 집단활동 실적점 3 · 특수가산점 2 · 장애인 교사 가산점 2</dd></div>
+          <div class="row"><dt>증빙</dt><dd>연구실적점·포상점은 NEIS 인사기록에 있으면 해당 부분 형광펜, 없으면 증빙 첨부. 학생지도 실적은 상장 사본 뒷면에 학교장 확인서(서식7)를 인쇄해 날인합니다.</dd></div>
+        </dl>
+      </div>
+    </details>
+    <details class="item">
+      <summary><span class="ix">6</span><span><span class="tt">근무희망지</span><span class="ds">희망 수 · 순번 · 중복</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="inner"><dl class="rows">
+        <div class="row"><dt>희망 수<span class="tag err">수정</span></dt><dd>일반 희망 <b>4교 이내</b>, 만기·정원조정 <b>6교</b>(희망지로 갈 수 없으면 하처가로 갈음), 특례 <b>1교</b>.</dd></div>
+        <div class="row"><dt>쓰면 안 되는 곳<span class="tag err">수정</span></dt><dd>현임교, 같은 학교 중복. 전보사유 ‘기타’는 희망학교 없이 ‘하처가’만.</dd></div>
+        <div class="row"><dt>순번<span class="tag chk">확인</span></dt><dd>1순위부터 빈 번호 없이 차례대로. 희망지역청은 구미교육지원청(관내)인지 확인합니다.</dd></div>
+        <div class="row"><dt>병설유치원</dt><dd>‘내신서마감 등록 및 수정’에서 작업기관을 <code>○○초등학교병설유치원</code>으로 등록하고, 조서·명부에 ‘○○병설유치원장’을 기록하고 날인합니다.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+</section>
+
+<!-- 3. 자주 틀리는 곳 -->
+<section id="mistakes">
+  <div class="sec-h">
+    <p class="eyebrow">자가 점검기에서 자주 잡히는 오류</p>
+    <h2>자주 틀리는 곳</h2>
+    <p>작성한 뒤 아래 항목부터 다시 확인해 보세요.</p>
+  </div>
+  <div class="mist">
+    <div class="mi"><p class="where">근무경력환산점</p><h3>2026학년도 근무분을 년평정점 칸에 입력</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">2026.03.01~2027.02.28 · 년평정점 3.00 / 월평정점 0.00</span><span class="k o">바름</span><span class="v">년평정점 0.00 / <b>월평정점 3.0</b></span></div>
+      <p>2026. 3. 1.부터는 월 단위로 환산해 월평정점 칸에 넣습니다.</p></div>
+    <div class="mi"><p class="where">전보기본사항 · 생활근거지</p><h3>시·동 글자를 붙이거나 주소를 길게 입력</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v"><s>구미시 송정동</s> · <s>구미송정</s> · <s>대구광역시 수성구</s></span><span class="k o">바름</span><span class="v"><b>구미 송정</b> · <b>대구 수성</b></span></div></div>
+    <div class="mi"><p class="where">전보기본사항 · 총교육경력</p><h3>임용 전 경력을 더해 교직근속경력과 다르게 입력</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">총교육경력 11년 3월 / 교직근속경력 9년 0월</span><span class="k o">바름</span><span class="v">총교육경력 <b>9년 0월</b> / 교직근속경력 9년 0월</span></div></div>
+    <div class="mi"><p class="where">전보기본사항 · 유보/하처</p><h3>만기인데 하처가 표시 누락</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">전보사유 만기 · 유보/하처 (빈칸)</span><span class="k o">바름</span><span class="v">전보사유 만기 · 유보/하처 <b>하처가</b></span></div></div>
+    <div class="mi"><p class="where">추가기본사항 · 첨부물</p><h3>가산점확인서를 첨부물에 안 적음</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">첨부물1 (빈칸)</span><span class="k o">바름</span><span class="v">첨부물1 <b>특수경력점및가산점확인서1부</b></span></div>
+      <p>가산점이 있으면 첨부물2에 대상자명부 부수도 적습니다.</p></div>
+    <div class="mi"><p class="where">근무경력환산점</p><h3>전임교 경력이나 5년보다 오래된 경력을 입력</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">전임교 행 포함 · 2020.03.01부터 입력</span><span class="k o">바름</span><span class="v"><b>현임교</b>, <b>2022.03.01 이후</b>만</span></div></div>
+    <div class="mi"><p class="where">근무경력환산점 · 급지</p><h3>급지가 바뀐 학교를 한 행으로 입력</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">구미오산 2022.03.01~2026.02.28 · 3급지</span><span class="k o">바름</span><span class="v">2022~2024학년도 <b>2급지</b> / 2025학년도 <b>3급지</b>로 행 나눔</span></div></div>
+    <div class="mi"><p class="where">가산점</p><h3>포상을 여러 건 넣거나 포상점 + 연구실적점 중복</h3>
+      <div class="ex"><span class="k x">틀림</span><span class="v">교육감표창 1.5 + 교육장표창 1.0</span><span class="k o">바름</span><span class="v">교육감표창 <b>1.5</b>만</span></div></div>
+  </div>
+</section>
+
+<!-- 4. 경력점 계산 -->
+<section id="career">
+  <div class="sec-h">
+    <p class="eyebrow">별표3 일반경력점 조견표</p>
+    <h2>경력점 바로 계산</h2>
+    <p>일반경력점은 해당 급지 점수(1급지 1점 ~ 5급지 5점)를 1년 기준으로 월수에 비례해 계산하고 소수 첫째 자리까지 씁니다. 행마다 확인해 보세요.</p>
+  </div>
+  <div class="calc" id="calc">
+    <div class="fld"><label for="cg">급지</label><select id="cg"><option value="1">1급지</option><option value="2">2급지</option><option value="3" selected>3급지</option><option value="4">4급지</option><option value="5">5급지</option></select></div>
+    <div class="fld"><label for="cm">근무 개월 수</label><input id="cm" type="number" inputmode="numeric" min="0" max="60" value="12"></div>
+    <div class="res" aria-live="polite"><span>환산점</span><b id="cr">3.0</b><em id="ce">3급지 × 12개월 ÷ 12</em></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3 style="margin:0 0 6px;font-size:21px;letter-spacing:-.02em">최근 5년 급지 변경 학교</h3>
+    <p style="margin:0 0 16px;color:var(--sub);font-size:15px">급지가 바뀐 학교는 바뀐 학년도마다 행을 나누어 그해 급지를 적용합니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>학교</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+      <tbody>
+        <tr><td class="g">구미오산초</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n hl">3</td></tr>
+        <tr><td class="g">문장초</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n hl">2</td></tr>
+        <tr><td class="g">구미문성초</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n hl">1</td></tr>
+        <tr><td class="g">구미인덕초</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n hl">1</td></tr>
+        <tr><td class="g">구미신당초</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n hl">1</td></tr>
+      </tbody></table></div>
+    <p style="margin:14px 0 0;color:var(--faint);font-size:13px">학년도는 3. 1.~다음 해 2. 28.(29.)입니다. 2026학년도 열이 월평정점 칸에 들어갈 경력입니다.</p>
+  </div>
+</section>
+
+<!-- 5. 제출 서류 -->
+<section id="docs">
+  <div class="sec-h">
+    <p class="eyebrow">교사 내신자 기준</p>
+    <h2>제출 서류</h2>
+    <p>인사기록은 NEIS 출력물을 첨부하고 학교장이 원본 대조필합니다(간인 생략). 담당자별로 봉투를 나누어 제출합니다.</p>
+  </div>
+  <div class="tbl" style="background:var(--card);box-shadow:var(--shadow);border-radius:22px"><table>
+    <thead><tr><th>구분</th><th>서류</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td class="g">공통</td><td>서식 3-1 NEIS 교사전보조서, 서식 11 NEIS 전보 내신자 명부(전체)</td><td>서식8(가산점 확인서)·해당 증빙, 서식12 통계표</td></tr>
+      <tr><td class="g">경력·가산점</td><td>특수경력점·가산점(집단 실적점) 실적 확인서와 증빙자료</td><td>규정에 있는 내용은 해당 항목 형광펜, 없는 내용은 관련 자료</td></tr>
+      <tr><td class="g">유예</td><td>서식2</td><td>해당 증빙서</td></tr>
+      <tr><td class="g">특례</td><td>서식4, 서식5</td><td>만기와 특례 중복은 NEIS 특례 출력 후 만기 저장</td></tr>
+      <tr><td class="g">비정기</td><td>서식 3-1, 서식6, NEIS 교사전보조서 및 명부</td><td>해당 증빙서</td></tr>
+      <tr><td class="g">인사기록카드</td><td>NEIS 인사기록카드 출력물 1부</td><td>관련 항목 형광펜, 2쪽 모아 찍기, 양면, 좌철</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 6. 제출 전 확인 -->
+<section id="final">
+  <div class="sec-h">
+    <p class="eyebrow">마감 버튼을 누르기 전에</p>
+    <h2>제출 전 확인</h2>
+    <p>하나씩 켜 보세요. 이 확인 표시는 이 화면에만 있고 어디에도 저장되지 않습니다.</p>
+  </div>
+  <div class="card">
+    <div class="prog"><b id="pc">0 / 10</b><div class="bar"><i id="pb"></i></div></div>
+    <ul class="chk" id="chk">
+      <li><label><input type="checkbox" class="sw"><span>생활근거지를 ‘구미 송정’처럼 시 두 자 + 동 두 자로 썼다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>총교육경력과 교직근속경력이 같다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>만기자는 유보/하처 칸에 ‘하처가’를 표시했다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>현임교·전임교 근무기간과 근무년월이 서로 맞고, 현임교는 2027. 2. 28.까지다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>근무경력환산점에 현임교 최근 5년 경력만 학년도별로 넣었다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>2026. 3. 1. 이후 근무분은 월평정점 칸에 입력했다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>포상점은 1종만, 포상점과 연구실적점을 함께 넣지 않았다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>첨부물1에 ‘특수경력점및가산점확인서1부’를 적었다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>희망학교 수가 전보사유에 맞고 현임교·중복이 없다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>PDF로 저장해 자가 점검기에서 확인했다.</span></label></li>
+    </ul>
+    <div class="done-msg" id="dm"><span>모두 확인했습니다. NEIS에서 ‘마감’ 후 ‘제출’하세요.</span><a class="btn sm" href="../">자가 점검기 열기</a></div>
+  </div>
+</section>
+
+<footer>
+  <b>안내</b>
+  <ul>
+    <li>이 가이드는 「2027. 3. 1.자 시행 교육공무원(유·초등) 인사관리기준 및 실무요령」의 관내 전보 내신 요령을 교사 내신서 작성 순서에 맞게 정리한 것입니다. 해석이 필요한 경우 원문과 교육지원청 담당 장학사 안내를 따릅니다.</li>
+    <li>이 페이지는 외부로 어떤 정보도 보내지 않습니다. 작성한 내신서는 자가 점검기에서 이 PC 안에서만 확인할 수 있습니다.</li>
+    <li>접수: 초등·사서·상담·보건·영양은 초등 인사 담당 장학사, 특수는 특수 담당, 유치원은 유치원 담당 장학사.</li>
+  </ul>
+</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+// 경력점 계산: 급지점 × 개월 ÷ 12, 소수 첫째 자리
+const cg = document.getElementById('cg'), cm = document.getElementById('cm');
+function calc(){
+  const g = +cg.value, m = Math.max(0, Math.min(60, Math.floor(+cm.value || 0)));
+  const v = Math.round((g * m / 12 + 1e-9) * 10) / 10;
+  document.getElementById('cr').textContent = v.toFixed(1);
+  document.getElementById('ce').textContent = `${g}급지 × ${m}개월 ÷ 12`;
+}
+cg.addEventListener('change', calc); cm.addEventListener('input', calc); calc();
+
+// 제출 전 확인
+const boxes = [...document.querySelectorAll('#chk input')];
+function prog(){
+  const n = boxes.filter(b => b.checked).length;
+  document.getElementById('pc').textContent = `${n} / ${boxes.length}`;
+  document.getElementById('pb').style.width = (n / boxes.length * 100) + '%';
+  document.getElementById('dm').classList.toggle('on', n === boxes.length);
+}
+boxes.forEach(b => b.addEventListener('change', prog)); prog();
+
+// 목차 현재 위치 표시
+const links = [...document.querySelectorAll('.toc a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { const i = secs.indexOf(e.target); links.forEach((a, j) => a.classList.toggle('on', i === j)); } });
+  }, { rootMargin: '-120px 0px -60% 0px' });
+  secs.forEach(s => s && io.observe(s));
+}
+// 인쇄할 때는 항목별 요령을 모두 펼침
+window.addEventListener('beforeprint', () => document.querySelectorAll('details.item').forEach(d => d.open = true));
+})();
+</script>
+</body>
+</html>
