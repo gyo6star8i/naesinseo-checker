@@ -224,12 +224,13 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
   .diff .r .p::before{content:"도: ";color:var(--faint)}.diff .r .q::before{content:"관내: ";color:var(--accent);font-weight:600}
 }
 @media (max-width:640px){.panel{padding:24px 18px;border-radius:22px}.st h3{font-size:24px}.acts>li{font-size:15.5px}}
+.pnav{display:flex;align-items:center;gap:6px}.pnav a{text-decoration:none}.pnav a[aria-current]{background:var(--accent);color:#fff;pointer-events:none}@media (max-width:640px){.brand .bt{display:none}.pnav{gap:4px}.pnav .btn.sm{padding:7px 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
 <nav class="gnav"><div class="wrap">
-  <span class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M9 7.5h6M9 11h4"/></svg>전보내신서 작성 가이드</span>
-  <span style="display:flex;gap:8px"><a class="btn sm" href="../status/">내신 현황</a><a class="btn sm primary" href="../">자가 점검기</a></span>
+  <span class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M9 7.5h6M9 11h4"/></svg><span class="bt">전보내신서 작성 가이드</span></span>
+  <span class="pnav"><a class="btn sm" href="./" aria-current="page">작성 가이드</a><a class="btn sm" href="../status/">내신 현황</a><a class="btn sm" href="../">자가 점검기</a></span>
 </div></nav>
 <nav class="toc" aria-label="목차"><div class="wrap">
   <a href="#follow">따라 하기</a>
