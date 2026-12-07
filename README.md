@@ -21,6 +21,7 @@
 | `index.html` | 배포용 단일 파일 (pdf.js 4.10.38 내장) |
 | `src/core.js` | PDF 파싱과 점검 규칙. 급지표·기준일·포상 배점은 맨 위 `CONFIG`에서 수정 |
 | `src/ui.html` | 화면 |
+| `guide/index.html` | 교사용 내신서 작성 가이드. 점검기(교감용)와 별개로 단독 동작 (https://gyo6star8i.github.io/naesinseo-checker/guide/) |
 | `src/build.py` | `core.js`·`ui.html`·pdf.js를 합쳐 단일 HTML을 만드는 스크립트 |
 | `docs/내신서_양식구조.md` | 내신서 양식 분석 메모 |
 
