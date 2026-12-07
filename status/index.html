@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta name="color-scheme" content="light dark">
+<title>관내 학교별 내신 현황</title>
+<style>
+:root{
+  --bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.05);
+  --accent:#0071e3;--accent-h:#0077ed;--accent-soft:rgba(0,113,227,.08);--link:#0066cc;
+  --chk:#b25000;--chk-soft:rgba(255,149,0,.12);--ok:#1d8a3a;--ok-soft:rgba(52,199,89,.12);--purple:#8944ab;--purple-soft:rgba(175,82,222,.10);
+  --field:#f5f5f7;--nav:rgba(251,251,253,.78);--shadow:0 2px 6px rgba(0,0,0,.03),0 12px 32px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--faint:#86868b;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);
+  --accent:#2997ff;--accent-h:#47a6ff;--accent-soft:rgba(41,151,255,.14);--link:#2997ff;
+  --chk:#ffb340;--chk-soft:rgba(255,179,64,.14);--ok:#30d158;--ok-soft:rgba(48,209,88,.14);--purple:#da8fff;--purple-soft:rgba(218,143,255,.14);
+  --field:#2c2c2e;--nav:rgba(22,22,23,.78);--shadow:0 0 0 1px rgba(255,255,255,.06);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.gnav{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2)}
+.gnav .wrap{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.brand svg{color:var(--accent)}
+.navr{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:500;line-height:1;cursor:pointer;border:0;border-radius:980px;padding:11px 20px;background:var(--field);color:var(--ink);transition:background .2s,transform .15s;white-space:nowrap;text-decoration:none!important}
+.btn:hover{background:var(--line)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-h)}
+.btn.sm{font-size:13px;padding:7px 14px}
+
+.hero{text-align:center;padding:80px 0 36px}
+.eyebrow{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--accent)}
+.hero h1{margin:0;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:-.035em}
+.hero .lede{max-width:640px;margin:20px auto 0;font-size:21px;line-height:1.45;color:var(--sub)}
+.hero .ver{margin:16px 0 0;font-size:13px;color:var(--faint)}
+.hero .ver b{color:var(--sub);font-weight:600}
+
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 0}
+.stat{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b small{font-size:18px;font-weight:600;margin-left:2px;color:var(--sub)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--sub);line-height:1.45}
+
+section{padding-top:80px}
+.sec-h{margin:0 0 24px}
+.sec-h .eyebrow{font-size:15px;margin-bottom:6px}
+.sec-h h2{margin:0;font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.03em}
+.sec-h p{margin:12px 0 0;font-size:19px;color:var(--sub);max-width:700px;line-height:1.5}
+
+/* 연구학교 */
+.lab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lab{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.lab .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--purple);background:var(--purple-soft);border-radius:980px;padding:3px 10px}
+.lab h3{margin:6px 0 0;font-size:22px;letter-spacing:-.02em}
+.lab .g{font-size:14px;color:var(--sub)}
+.lab .n{margin-top:8px;font-size:15px}
+.lab .n b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lab .n.none{color:var(--faint)}
+.rules{margin-top:16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:24px 28px}
+.rules h4{margin:0 0 10px;font-size:17px}
+.rules ul{margin:0;padding-left:20px;color:var(--ink);font-size:15.5px;line-height:1.7}
+.rules .src{margin:10px 0 0;font-size:13px;color:var(--faint)}
+
+/* 필터 */
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px 18px;margin-bottom:14px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--field);border-radius:12px;padding:0 12px}
+.search input{all:unset;flex:1;height:40px;font-size:16px;color:var(--ink)}
+.search svg{color:var(--faint);flex:none}
+.seg{display:inline-flex;background:var(--field);border-radius:10px;padding:2px}
+.seg button{all:unset;cursor:pointer;font-size:13.5px;padding:7px 11px;border-radius:8px;color:var(--sub);transition:background .2s,color .2s}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;user-select:none}
+.sw{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:42px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .25s}
+.sw::before{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw:checked{background:var(--ok)}.sw:checked::before{transform:translateX(16px)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:0;border-radius:10px;padding:8px 10px}
+
+/* 표 */
+.tbl{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12.5px;font-weight:600;color:var(--sub);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+.nm{font-weight:600}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:980px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.pill.lab2{color:var(--purple);background:var(--purple-soft)}
+.gd{display:inline-block;min-width:44px;text-align:center;font-size:12.5px;font-weight:600;border-radius:8px;padding:3px 6px;background:var(--field);color:var(--sub)}
+.av{display:flex;align-items:center;gap:10px;min-width:170px}
+.av .t{min-width:58px;text-align:right;font-weight:600}
+.av .t small{font-weight:500;color:var(--sub)}
+.track{position:relative;flex:1;height:8px;border-radius:4px;background:var(--field);min-width:70px}
+.track i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.track i.max{background:var(--accent-soft);outline:1px solid var(--accent);outline-offset:-1px;opacity:.8}
+.track i.min{background:var(--accent)}
+.muted{color:var(--faint)}
+tr.empty td{color:var(--faint)}
+tr.empty .nm{font-weight:500}
+.kd{font-size:14px}
+.nothing{padding:40px;text-align:center;color:var(--sub)}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.how div{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.how b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--chk-soft);border-radius:18px;padding:16px 20px;margin:0 0 14px;font-size:15px;line-height:1.55}
+.err{background:var(--chk-soft);border-radius:18px;padding:20px;text-align:center}
+
+footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);line-height:1.7}
+
+@media (max-width:860px){
+  .hero{padding-top:56px}.hero h1{font-size:40px}.hero .lede{font-size:18px}
+  .keys,.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how{grid-template-columns:1fr}
+  .sec-h h2{font-size:30px}
+  /* 표 → 카드 */
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  .tbl{background:none;box-shadow:none;border-radius:0}
+  tr{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px;padding:12px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
+  td{border:0;padding:0;font-size:14px}
+  td.num{text-align:left}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--faint)}
+  td.c-name{grid-column:1/-1;font-size:17px}
+  td.c-av{grid-column:1/-1}
+  td.c-gd{display:none}
+}
+@media print{
+  .gnav,.bar,footer{display:none!important}
+  body{background:#fff;font-size:12px}
+  .stat,.lab,.tbl,.rules,.how div{box-shadow:none;border:1px solid #ddd}
+  section{padding-top:24px}.hero{padding:16px 0}
+}
+</style>
+</head>
+<body>
+<nav class="gnav"><div class="wrap">
+  <span class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>관내 내신 현황</span>
+  <span class="navr"><a class="btn sm" href="../guide/">작성 가이드</a><a class="btn sm primary" href="../">자가 점검기</a></span>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">2027. 3. 1.자 구미 관내 전보</p>
+    <h1>학교별 내신 현황</h1>
+    <p class="lede">학교마다 전입 가능 인원과 병설유 내신 희망을 한눈에 봅니다. 희망학교를 고를 때 참고하세요.</p>
+    <p class="ver" id="ver">현황을 불러오는 중…</p>
+  </header>
+
+  <div class="keys" id="keys"></div>
+
+  <section id="labs">
+    <div class="sec-h">
+      <p class="eyebrow">연구학교</p>
+      <h2>새로 선정된 연구학교 4교</h2>
+      <p>희망학교로 쓰기 전에 연구학교 운영과 관련된 기준을 함께 확인하세요.</p>
+    </div>
+    <div class="lab-grid" id="labGrid"></div>
+    <div class="rules">
+      <h4>인사관리기준에서 연구학교와 관련된 내용</h4>
+      <ul>
+        <li><b>전보 특례(제9조 ③)</b> 연구학교 업무 추진상 특히 필요하다고 인정되는 사람은 특례 전보 대상이 될 수 있습니다.</li>
+        <li><b>전보 유예(제10조 ⑤)</b> 교육부 또는 도 지정 연구학교 근무자로서 연구 추진상 계속 근무가 필요한 사람은 유예할 수 있습니다. 그래서 연구학교는 만기자가 남아 전입 가능 인원이 줄어들 수 있습니다.</li>
+        <li><b>가산점</b> 연구학교 근무자 1.0점, 연구주무자 2.0점(시 단위는 운영보고회를 연 학교에 한함). 실제 반영 여부와 기간은 지정 공문으로 확인하세요.</li>
+      </ul>
+      <p class="src">근거: 「2027. 3. 1.자 시행 교육공무원(유·초등) 인사관리기준 및 실무요령」</p>
+    </div>
+  </section>
+
+  <section id="list">
+    <div class="sec-h">
+      <p class="eyebrow">학교별 현황</p>
+      <h2>전입 가능 인원</h2>
+      <p>각 학교가 입력한 현황입니다. 아직 입력하지 않은 학교는 회색으로 보입니다.</p>
+    </div>
+    <div class="notice"><span>각 학교가 입력 중인 <b>참고용 집계</b>입니다. 내신 마감까지 계속 바뀌고, 최종 전보 결과와 다를 수 있습니다.</span></div>
+    <div class="bar">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="학교 이름 검색" autocomplete="off"></label>
+      <div class="seg" id="gseg" role="group" aria-label="급지"><button data-g="" class="on">전체</button><button data-g="1">1급지</button><button data-g="2">2급지</button><button data-g="3">3급지</button><button data-g="4">4급지</button><button data-g="5">5급지</button></div>
+      <label class="tg"><input type="checkbox" class="sw" id="onlyAv">전입 가능 학교만</label>
+      <label class="tg"><input type="checkbox" class="sw" id="onlyLab">연구학교만</label>
+      <select id="sort" aria-label="정렬"><option value="no">교번 순</option><option value="max">최대 전입 많은 순</option><option value="min">최소 전입 많은 순</option><option value="grade">급지 순</option></select>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>학교</th><th>급지</th><th class="num">현원</th><th class="num">만기</th><th class="num">내신 희망</th><th>전입 가능 (최소~최대)</th><th>병설유 내신 희망</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="how">
+      <div><b>최소 전입 가능</b>만기·학급 증감·과원을 따져 확실히 생기는 빈자리입니다.</div>
+      <div><b>최대 전입 가능</b>내신 희망자가 모두 다른 학교로 옮길 때 생길 수 있는 빈자리입니다. 괄호 안의 수입니다.</div>
+      <div><b>병설유 내신 희망</b>병설유치원 교사의 내신 희망 인원입니다. ‘해당없음’은 병설유가 없거나 희망자가 없는 학교입니다.</div>
+    </div>
+  </section>
+
+  <footer>
+    학교별 입력 시트를 4시간마다 확인해 바뀐 내용이 있으면 새로 반영합니다. 위의 시각은 내용이 마지막으로 바뀐 때입니다.<br>
+    교장·교감 내신, 근평, 비교과 등 개인 사정이 드러나는 항목은 이 페이지에 옮기지 않습니다. 급지는 2026학년도 인사급지표 기준입니다.
+  </footer>
+</main>
+
+<script>
+// 연구학교(2027학년도 선정). 시트의 학교명과 같은 이름으로 적는다.
+const LAB = ['구미원당', '구미봉곡', '금오초등', '구미신당'];
+// 인사급지표(2026학년도). src/core.js CONFIG.gradeTable과 같게 유지
+const GRADE = {
+  1: ['선주', '금오', '송정', '형곡', '형일', '오태', '도봉', '옥계동부', '원호', '해마루', '구미문성', '구미인덕', '구미신당'],
+  2: ['도산', '상모', '인동', '옥계', '비산', '도량', '형남', '양포', '인의', '원남', '구평남부', '구미사곡', '진평', '천생', '구미왕산', '구미봉곡', '정수', '선산', '구미원당', '문장'],
+  3: ['구미', '광평', '구평', '구미신평', '지산', '신기', '황상', '야은', '고아', '남계', '구미오산'],
+  4: ['해평', '산동', '구운', '장천'],
+  5: ['무을', '옥성', '덕촌', '도개'],
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace(/(초등|초)$/, '');
+const gradeOf = n => { const k = short(n); for (const g in GRADE) if (GRADE[g].includes(k)) return +g; return null; };
+const display = n => /초등$/.test(n) ? n.replace(/초등$/, '초') : /초$/.test(n) ? n : n + '초';
+const kidsNum = s => (s && !/해당없음/.test(s)) ? (s.match(/\d+/g) || []).reduce((a, b) => a + +b, 0) : 0;
+let data = [], gsel = '';
+
+function render() {
+  const q = $('#q').value.trim().replace(/\s/g, '');
+  let list = data.filter(s =>
+    (!q || s.name.includes(q) || display(s.name).includes(q)) &&
+    (!gsel || s.grade === +gsel) &&
+    (!$('#onlyAv').checked || (s.availMax || 0) > 0) &&
+    (!$('#onlyLab').checked || s.lab));
+  const k = $('#sort').value, v = x => x == null ? -1 : x;
+  if (k === 'max') list.sort((a, b) => v(b.availMax) - v(a.availMax) || v(b.availMin) - v(a.availMin));
+  if (k === 'min') list.sort((a, b) => v(b.availMin) - v(a.availMin) || v(b.availMax) - v(a.availMax));
+  if (k === 'grade') list.sort((a, b) => (a.grade || 9) - (b.grade || 9) || +a.no - +b.no);
+  const top = Math.max(1, ...data.map(s => s.availMax || 0));
+  $('#rows').innerHTML = list.length ? list.map(s => {
+    const lab = s.lab ? '<span class="pill lab2">연구학교</span>' : '';
+    const g = s.grade ? `<span class="gd">${s.grade}급지</span>` : '<span class="muted">—</span>';
+    if (!s.filled) return `<tr class="empty"><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td><td colspan="5" data-l="현황">아직 입력 전</td></tr>`;
+    let av = '<span class="muted">미입력</span>';
+    if (s.availMin != null) {
+      const t = s.availMin === s.availMax ? `${s.availMin}명` : `${s.availMin}<small>~${s.availMax}명</small>`;
+      av = `<div class="av"><span class="t">${t}</span><span class="track"><i class="max" style="width:${s.availMax / top * 100}%"></i><i class="min" style="width:${s.availMin / top * 100}%"></i></span></div>`;
+    }
+    const kd = s.kinder ? esc(s.kinder) : '<span class="muted">—</span>';
+    return `<tr><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td>` +
+      `<td class="num" data-l="현원">${esc(s.now) || '—'}</td><td class="num" data-l="만기">${esc(s.expire) || '—'}</td><td class="num" data-l="내신 희망">${esc(s.wish) || '—'}</td>` +
+      `<td class="c-av" data-l="전입 가능">${av}</td><td class="kd" data-l="병설유 내신 희망">${kd}</td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="nothing">조건에 맞는 학교가 없습니다.</td></tr>';
+}
+
+function summary(updated) {
+  const filled = data.filter(s => s.filled), sum = k => data.reduce((a, s) => a + (s[k] || 0), 0);
+  $('#ver').innerHTML = `마지막 변경 <b>${esc(updated)}</b> · 4시간마다 갱신`;
+  $('#keys').innerHTML = [
+    [`${filled.length}<small>/ ${data.length}교</small>`, '현황을 입력한 학교'],
+    [`${sum('availMin')}<small>명</small>`, '최소 전입 가능 합계'],
+    [`${sum('availMax')}<small>명</small>`, '최대 전입 가능 합계'],
+    [`${data.reduce((a, s) => a + kidsNum(s.kinder), 0)}<small>명</small>`, '병설유 내신 희망 합계'],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+  $('#labGrid').innerHTML = LAB.map(n => {
+    const s = data.find(x => x.name === n) || { name: n, filled: false };
+    const g = gradeOf(n);
+    const av = s.filled && s.availMin != null
+      ? `<div class="n">전입 가능 <b>${s.availMin}${s.availMax !== s.availMin ? '~' + s.availMax : ''}</b>명</div>`
+      : '<div class="n none">현황 입력 전</div>';
+    return `<div class="lab"><span class="tag">연구학교</span><h3>${esc(display(n))}</h3><span class="g">${g ? g + '급지' : ''}${s.filled && s.now ? ` · 현원 ${esc(s.now)}` : ''}</span>${av}</div>`;
+  }).join('');
+}
+
+fetch('data.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+  data = d.schools.map(s => ({ ...s, grade: gradeOf(s.name), lab: LAB.includes(s.name) }));
+  summary(d.updated); render();
+}).catch(() => {
+  $('#ver').textContent = '현황을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+  $('#rows').innerHTML = '<tr><td colspan="7" class="nothing">현황을 불러오지 못했습니다.</td></tr>';
+});
+
+$('#q').addEventListener('input', render);
+$('#onlyAv').addEventListener('change', render);
+$('#onlyLab').addEventListener('change', render);
+$('#sort').addEventListener('change', render);
+$('#gseg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  gsel = b.dataset.g; document.querySelectorAll('#gseg button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+</script>
+</body>
+</html>
