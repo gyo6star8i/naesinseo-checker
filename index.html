@@ -673,18 +673,21 @@ function check(d) {
     // A6 환산점
     const g = gExp != null ? gExp : r.grade;
     if (g != null) {
-      const exp = round1(g * m / 12);
-      expSum += exp;
       const monthly = ay0 >= CONFIG.monthlyFromYear;
+      // 2026학년도 이후: 월수 비례(1개월 미만 버림). 2025학년도 이전: 6개월 이상은 1년, 6개월 미만은 버림(사용자 확정 2026-12-07)
+      const yrs = Math.floor(m / 12) + (m % 12 >= 6 ? 1 : 0);
+      const exp = monthly ? round1(g * m / 12) : round1(g * yrs);
+      const how = monthly ? `${g}급지 ${m}개월은` : `${g}급지 ${ymStr(m)}은 ${yrs}년으로 계산해(6개월 이상 1년, 미만 버림)`;
+      expSum += exp;
       const colName = monthly ? '근무월수환산점(월평정점)' : '근무년수환산점(년평정점)';
       const wrongName = monthly ? '근무년수환산점(년평정점)' : '근무월수환산점(월평정점)';
       const right = monthly ? r.monPt : r.yearPt, wrong = monthly ? r.yearPt : r.monPt;
       if (exp > 0 && right === 0 && wrong === 0) {
-        add('A6', '오류', where, `${colName}이 0.00점으로 기재되어 있습니다. ${g}급지 ${m}개월은 ${fmt1(exp)}점입니다.${monthly ? ` ${CONFIG.monthlyFromYear}학년도 경력부터는 월 단위로 ${colName} 칸에 입력해야 합니다.` : ''}`, `${colName} ${fmt1(exp)}점`); bad = true;
+        add('A6', '오류', where, `${colName}이 0.00점으로 기재되어 있습니다. ${how} ${fmt1(exp)}점입니다.${monthly ? ` ${CONFIG.monthlyFromYear}학년도 경력부터는 월 단위로 ${colName} 칸에 입력해야 합니다.` : ''}`, `${colName} ${fmt1(exp)}점`); bad = true;
       } else if (wrong !== 0) {
         add('A6', '오류', where, `환산점이 ${wrongName} 칸에 입력되어 있습니다. ${ay0}학년도 근무분은 ${colName} 칸에 입력해야 합니다(${fmt1(exp)}점).`, `${colName} ${fmt1(exp)}점`); bad = true;
       } else if (!eq(right, exp)) {
-        add('A6', '오류', where, `${colName}이 ${fmt2(right)}점으로 기재되어 있으나 ${g}급지 ${m}개월은 ${fmt1(exp)}점입니다(별표3 조견표).`, `${fmt1(exp)}점`); bad = true;
+        add('A6', '오류', where, `${colName}이 ${fmt2(right)}점으로 기재되어 있으나 ${how} ${fmt1(exp)}점입니다${monthly ? '(별표3 조견표)' : ''}.`, `${fmt1(exp)}점`); bad = true;
       }
       if (!eq(r.total, r.yearPt + r.monPt)) { add('A7', '오류', where, `행 총점(${fmt2(r.total)})이 년수환산점+월수환산점(${fmt2(r.yearPt + r.monPt)})과 다릅니다.`); bad = true; }
     }
