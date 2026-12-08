@@ -201,7 +201,7 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   </section>
 
   <footer>
-    학교별 입력 시트를 4시간마다 확인해 바뀐 내용이 있으면 새로 반영합니다. 위의 시각은 내용이 마지막으로 바뀐 때입니다.<br>
+    학교별 입력 시트를 1시간마다 확인해 바뀐 내용이 있으면 새로 반영합니다. 위의 시각은 내용이 마지막으로 바뀐 때입니다.<br>
     공개하는 항목은 교번, 학교명, 교사 수, 최소(최대) 전입 가능 수, 유치원 내신 희망뿐입니다. 더 자세한 내용은 교감 선생님께 문의하세요. 급지는 2026학년도 인사급지표 기준입니다.
   </footer>
 </main>
@@ -255,7 +255,7 @@ function render() {
 
 function summary(updated) {
   const filled = data.filter(s => s.filled), sum = k => data.reduce((a, s) => a + (s[k] || 0), 0);
-  $('#ver').innerHTML = `마지막 변경 <b>${esc(updated)}</b> · 4시간마다 갱신`;
+  $('#ver').innerHTML = `마지막 변경 <b>${esc(updated)}</b> · 1시간마다 갱신`;
   $('#keys').innerHTML = [
     [`${filled.length}<small>/ ${data.length}교</small>`, '현황을 입력한 학교'],
     [`${sum('availMin')}<small>명</small>`, '최소 전입 가능 합계'],
