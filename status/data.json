@@ -1,0 +1,369 @@
+{
+ "updated": "2026-12-08 22:44",
+ "schools": [
+  {
+   "no": "1",
+   "name": "구미초등",
+   "teachers": "24",
+   "kinder": "1",
+   "filled": true
+  },
+  {
+   "no": "2",
+   "name": "광평초등",
+   "teachers": "23",
+   "kinder": "0",
+   "filled": true
+  },
+  {
+   "no": "3",
+   "name": "상모초등",
+   "teachers": "37",
+   "kinder": "",
+   "filled": true
+  },
+  {
+   "no": "4",
+   "name": "선주초등",
+   "teachers": "50",
+   "kinder": "관외1",
+   "filled": true
+  },
+  {
+   "no": "5",
+   "name": "금오초등",
+   "teachers": "44",
+   "kinder": "0",
+   "filled": true
+  },
+  {
+   "no": "6",
+   "name": "인동초등",
+   "teachers": "25",
+   "kinder": "2",
+   "filled": true
+  },
+  {
+   "no": "7",
+   "name": "옥계초등",
+   "teachers": "42",
+   "kinder": "2",
+   "filled": true
+  },
+  {
+   "no": "8",
+   "name": "구평초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "9",
+   "name": "구미신평",
+   "teachers": "14",
+   "kinder": "1",
+   "filled": true
+  },
+  {
+   "no": "10",
+   "name": "도산초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "11",
+   "name": "비산초등",
+   "teachers": "55",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "12",
+   "name": "송정초등",
+   "teachers": "28",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "13",
+   "name": "지산초등",
+   "teachers": "10",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "14",
+   "name": "신기초등",
+   "teachers": "11",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "15",
+   "name": "형곡초등",
+   "teachers": "28",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "16",
+   "name": "황상초등",
+   "teachers": "20",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "17",
+   "name": "형일초등",
+   "teachers": "18",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "18",
+   "name": "도량초등",
+   "teachers": "17(13)",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "19",
+   "name": "형남초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "20",
+   "name": "양포초등",
+   "teachers": "27",
+   "kinder": "관내1",
+   "filled": true
+  },
+  {
+   "no": "21",
+   "name": "인의초등",
+   "teachers": "26",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "22",
+   "name": "야은초등",
+   "teachers": "11",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "23",
+   "name": "오태초등",
+   "teachers": "19",
+   "kinder": "관외1",
+   "filled": true
+  },
+  {
+   "no": "24",
+   "name": "원남초등",
+   "teachers": "26",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "25",
+   "name": "구평남부",
+   "teachers": "39",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "26",
+   "name": "구미사곡",
+   "teachers": "26",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "27",
+   "name": "도봉초등",
+   "teachers": "34",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "28",
+   "name": "진평초등",
+   "teachers": "34",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "29",
+   "name": "구미오산",
+   "teachers": "12",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "30",
+   "name": "천생초등",
+   "teachers": "22",
+   "kinder": "관내1",
+   "filled": true
+  },
+  {
+   "no": "31",
+   "name": "구미왕산",
+   "teachers": "47",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "32",
+   "name": "구미봉곡",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "33",
+   "name": "정수초등",
+   "teachers": "29",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "34",
+   "name": "옥계동부",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "35",
+   "name": "해마루초",
+   "teachers": "84",
+   "kinder": "관외1",
+   "filled": true
+  },
+  {
+   "no": "36",
+   "name": "선산초등",
+   "teachers": "33",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "37",
+   "name": "무을초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "38",
+   "name": "옥성초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "39",
+   "name": "덕촌초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "40",
+   "name": "도개초등",
+   "teachers": "",
+   "kinder": "",
+   "filled": false
+  },
+  {
+   "no": "41",
+   "name": "해평초등",
+   "teachers": "10",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "42",
+   "name": "산동초등",
+   "teachers": "10",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "43",
+   "name": "장천초등",
+   "teachers": "10",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "44",
+   "name": "고아초등",
+   "teachers": "9",
+   "kinder": "해당없음",
+   "filled": true
+  },
+  {
+   "no": "45",
+   "name": "구운초등",
+   "teachers": "10",
+   "kinder": "관내1(만기)",
+   "filled": true
+  },
+  {
+   "no": "46",
+   "name": "남계초등",
+   "teachers": "8",
+   "kinder": "1",
+   "filled": true
+  },
+  {
+   "no": "47",
+   "name": "원호초등",
+   "teachers": "52",
+   "kinder": "관내1",
+   "filled": true
+  },
+  {
+   "no": "48",
+   "name": "문장초등",
+   "teachers": "10",
+   "kinder": "특수1",
+   "filled": true
+  },
+  {
+   "no": "49",
+   "name": "구미문성",
+   "teachers": "84",
+   "kinder": "",
+   "filled": true
+  },
+  {
+   "no": "50",
+   "name": "구미인덕",
+   "teachers": "111",
+   "kinder": "1",
+   "filled": true
+  },
+  {
+   "no": "51",
+   "name": "구미신당",
+   "teachers": "89",
+   "kinder": "관외1,관내3",
+   "filled": true
+  },
+  {
+   "no": "52",
+   "name": "구미원당",
+   "teachers": "48",
+   "kinder": "",
+   "filled": true
+  }
+ ]
+}
