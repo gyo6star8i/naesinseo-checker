@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <meta name="color-scheme" content="light dark">
 <title>관내 학교별 내신 현황</title>
 <style>
@@ -88,6 +88,7 @@ th{text-align:left;font-size:12.5px;font-weight:600;color:var(--sub);padding:12p
 td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right}
+td.c-no{color:var(--faint);width:48px}
 .nm{font-weight:600}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:980px;padding:2px 8px;margin-left:6px;vertical-align:1px}
 .pill.lab2{color:var(--purple);background:var(--purple-soft)}
@@ -129,6 +130,7 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   td.c-name{grid-column:1/-1;font-size:17px}
   td.c-av{grid-column:1/-1}
   td.c-gd{display:none}
+  td.c-no{display:none}
 }
 @media print{
   .gnav,.bar,footer{display:none!important}
@@ -137,17 +139,6 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   section{padding-top:24px}.hero{padding:16px 0}
 }
 .pnav{display:flex;align-items:center;gap:6px}.pnav a{text-decoration:none}.pnav a[aria-current]{background:var(--accent);color:#fff;pointer-events:none}@media (max-width:640px){.brand .bt{display:none}.pnav{gap:4px}.pnav .btn.sm{padding:7px 11px;font-size:12.5px}}
-.ask{display:flex;gap:14px;align-items:center;max-width:680px;margin:8px auto 0;background:var(--accent-soft);border-radius:22px;padding:20px 24px}
-.ask svg{flex:none;color:var(--accent)}
-.ask b{display:block;font-size:18px;letter-spacing:-.02em}
-.ask span{display:block;font-size:16px;color:var(--sub);margin-top:2px}
-.grp{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:14px}
-.grp h3{margin:0 0 12px;font-size:19px;letter-spacing:-.02em}
-.grp h3 small{font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:15px;background:var(--field);border-radius:980px;padding:7px 14px}
-.chip.lab{background:var(--purple-soft);font-weight:600}
-.chip em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--purple)}
 </style>
 </head>
 <body>
@@ -160,14 +151,11 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   <header class="hero">
     <p class="eyebrow">2027. 3. 1.자 구미 관내 전보</p>
     <h1>학교별 내신 현황</h1>
-    <p class="lede">관내 학교의 급지와 연구학교를 한눈에 봅니다. 희망학교를 고를 때 참고하세요.</p>
-    <p class="ver">2027. 3. 1.자 관내 전보 · 급지는 2026학년도 인사급지표 기준</p>
+    <p class="lede">학교마다 전입 가능 인원과 유치원 내신 희망을 한눈에 봅니다. 희망학교를 고를 때 참고하세요.</p>
+    <p class="ver" id="ver">현황을 불러오는 중…</p>
   </header>
 
-  <div class="ask">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-    <div><b>학교별 전입 가능 인원은 공개하지 않습니다.</b><span>구체적인 인원은 교감 선생님께 문의하세요.</span></div>
-  </div>
+  <div class="keys" id="keys"></div>
 
   <section id="labs">
     <div class="sec-h">
@@ -189,26 +177,38 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
 
   <section id="list">
     <div class="sec-h">
-      <p class="eyebrow">관내 학교</p>
-      <h2>급지별 학교</h2>
-      <p>관내 초등학교 52교입니다. 연구학교에는 표시를 달았습니다.</p>
+      <p class="eyebrow">학교별 현황</p>
+      <h2>전입 가능 인원</h2>
+      <p>각 학교가 입력한 현황입니다. 아직 입력하지 않은 학교는 회색으로 보입니다.</p>
     </div>
+    <div class="notice"><span>각 학교가 입력 중인 <b>참고용 집계</b>입니다. 내신 마감까지 계속 바뀌고, 최종 전보 결과와 다를 수 있습니다.</span></div>
     <div class="bar">
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="학교 이름 검색" autocomplete="off"></label>
+      <div class="seg" id="gseg" role="group" aria-label="급지"><button data-g="" class="on">전체</button><button data-g="1">1급지</button><button data-g="2">2급지</button><button data-g="3">3급지</button><button data-g="4">4급지</button><button data-g="5">5급지</button></div>
+      <label class="tg"><input type="checkbox" class="sw" id="onlyAv">전입 가능 학교만</label>
       <label class="tg"><input type="checkbox" class="sw" id="onlyLab">연구학교만</label>
+      <select id="sort" aria-label="정렬"><option value="no">교번 순</option><option value="max">최대 전입 많은 순</option><option value="min">최소 전입 많은 순</option><option value="grade">급지 순</option></select>
     </div>
-    <div id="groups"></div>
+    <div class="tbl"><table>
+      <thead><tr><th class="num">교번</th><th>학교</th><th>급지</th><th class="num">교사 수</th><th>전입 가능 (최소~최대)</th><th>유치원 내신 희망</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="how">
+      <div><b>최소 전입 가능</b>학교가 확실히 생긴다고 본 빈자리입니다.</div>
+      <div><b>최대 전입 가능</b>내신 희망자가 모두 다른 학교로 옮길 때까지 생길 수 있는 빈자리입니다. 시트의 괄호 안 수입니다.</div>
+      <div><b>유치원 내신 희망</b>병설유치원 교사의 내신 희망 인원입니다. ‘해당없음’은 병설유가 없거나 희망자가 없는 학교입니다.</div>
+    </div>
   </section>
 
   <footer>
-    학교별 전입 가능 인원은 공개하지 않습니다. 구체적인 인원은 교감 선생님께 문의하세요.<br>
-    급지는 2026학년도 인사급지표 기준입니다. 근거: 「2027. 3. 1.자 시행 교육공무원(유·초등) 인사관리기준 및 실무요령」
+    학교별 입력 시트를 1시간마다 확인해 바뀐 내용이 있으면 새로 반영합니다. 위의 시각은 내용이 마지막으로 바뀐 때입니다.<br>
+    공개하는 항목은 교번, 학교명, 교사 수, 최소(최대) 전입 가능 수, 유치원 내신 희망뿐입니다. 더 자세한 내용은 교감 선생님께 문의하세요. 급지는 2026학년도 인사급지표 기준입니다.
   </footer>
 </main>
 
 <script>
-// 연구학교(2027학년도 선정, 2026-12-08 정정). 급지표와 같은 이름으로 적는다.
-const LAB = ['금오', '구미인덕', '구미원당', '구미봉곡'];
+// 연구학교(2027학년도 선정). 시트의 학교명과 같은 이름으로 적는다.
+const LAB = ['금오초등', '구미인덕', '구미원당', '구미봉곡'];
 // 인사급지표(2026학년도). src/core.js CONFIG.gradeTable과 같게 유지
 const GRADE = {
   1: ['선주', '금오', '송정', '형곡', '형일', '오태', '도봉', '옥계동부', '원호', '해마루', '구미문성', '구미인덕', '구미신당'],
@@ -218,23 +218,76 @@ const GRADE = {
   5: ['무을', '옥성', '덕촌', '도개'],
 };
 const $ = s => document.querySelector(s);
-const gradeOf = n => { for (const g in GRADE) if (GRADE[g].includes(n)) return +g; return null; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace(/(초등|초)$/, '');
+const gradeOf = n => { const k = short(n); for (const g in GRADE) if (GRADE[g].includes(k)) return +g; return null; };
+const display = n => /초등$/.test(n) ? n.replace(/초등$/, '초') : /초$/.test(n) ? n : n + '초';
+const kidsNum = s => (s && !/해당없음/.test(s)) ? (s.match(/\d+/g) || []).reduce((a, b) => a + +b, 0) : 0;
+let data = [], gsel = '';
+
 function render() {
-  const q = $('#q').value.trim().replace(/\s/g, '').replace(/(초등학교|초등|초)$/, '');
-  const only = $('#onlyLab').checked;
-  let html = '';
-  for (const g in GRADE) {
-    const list = GRADE[g].filter(n => (!q || n.includes(q)) && (!only || LAB.includes(n)));
-    if (!list.length) continue;
-    html += `<div class="grp"><h3>${g}급지 <small>${list.length}교</small></h3><div class="chips">` +
-      list.map(n => `<span class="chip${LAB.includes(n) ? ' lab' : ''}">${n}초${LAB.includes(n) ? '<em>연구학교</em>' : ''}</span>`).join('') + '</div></div>';
-  }
-  $('#groups').innerHTML = html || '<p class="nothing">조건에 맞는 학교가 없습니다.</p>';
+  const q = $('#q').value.trim().replace(/\s/g, '');
+  let list = data.filter(s =>
+    (!q || s.name.includes(q) || display(s.name).includes(q)) &&
+    (!gsel || s.grade === +gsel) &&
+    (!$('#onlyAv').checked || (s.availMax || 0) > 0) &&
+    (!$('#onlyLab').checked || s.lab));
+  const k = $('#sort').value, v = x => x == null ? -1 : x;
+  if (k === 'max') list.sort((a, b) => v(b.availMax) - v(a.availMax) || v(b.availMin) - v(a.availMin));
+  if (k === 'min') list.sort((a, b) => v(b.availMin) - v(a.availMin) || v(b.availMax) - v(a.availMax));
+  if (k === 'grade') list.sort((a, b) => (a.grade || 9) - (b.grade || 9) || +a.no - +b.no);
+  const top = Math.max(1, ...data.map(s => s.availMax || 0));
+  $('#rows').innerHTML = list.length ? list.map(s => {
+    const lab = s.lab ? '<span class="pill lab2">연구학교</span>' : '';
+    const g = s.grade ? `<span class="gd">${s.grade}급지</span>` : '<span class="muted">—</span>';
+    if (!s.filled) return `<tr class="empty"><td class="num c-no">${esc(s.no)}</td><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td><td colspan="3" data-l="현황">아직 입력 전</td></tr>`;
+    let av = '<span class="muted">미입력</span>';
+    if (s.availMin != null) {
+      const t = s.availMin === s.availMax ? `${s.availMin}명` : `${s.availMin}<small>~${s.availMax}명</small>`;
+      av = `<div class="av"><span class="t">${t}</span><span class="track"><i class="max" style="width:${s.availMax / top * 100}%"></i><i class="min" style="width:${s.availMin / top * 100}%"></i></span></div>`;
+    }
+    const kd = s.kinder ? esc(s.kinder) : '<span class="muted">—</span>';
+    return `<tr><td class="num c-no">${esc(s.no)}</td><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td>` +
+      `<td class="num" data-l="교사 수">${esc(s.teachers) || '—'}</td>` +
+      `<td class="c-av" data-l="전입 가능">${av}</td><td class="kd" data-l="유치원 내신 희망">${kd}</td></tr>`;
+  }).join('') : '<tr><td colspan="6" class="nothing">조건에 맞는 학교가 없습니다.</td></tr>';
 }
-$('#labGrid').innerHTML = LAB.map(n => `<div class="lab"><span class="tag">연구학교</span><h3>${n}초</h3><span class="g">${gradeOf(n)}급지</span><div class="n none">전입 가능 인원은 교감 선생님께 문의</div></div>`).join('');
+
+function summary(updated) {
+  const filled = data.filter(s => s.filled), sum = k => data.reduce((a, s) => a + (s[k] || 0), 0);
+  $('#ver').innerHTML = `마지막 변경 <b>${esc(updated)}</b> · 1시간마다 갱신`;
+  $('#keys').innerHTML = [
+    [`${filled.length}<small>/ ${data.length}교</small>`, '현황을 입력한 학교'],
+    [`${sum('availMin')}<small>명</small>`, '최소 전입 가능 합계'],
+    [`${sum('availMax')}<small>명</small>`, '최대 전입 가능 합계'],
+    [`${data.reduce((a, s) => a + kidsNum(s.kinder), 0)}<small>명</small>`, '유치원 내신 희망 합계'],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+  $('#labGrid').innerHTML = LAB.map(n => {
+    const s = data.find(x => x.name === n) || { name: n, filled: false };
+    const g = gradeOf(n);
+    const av = s.filled && s.availMin != null
+      ? `<div class="n">전입 가능 <b>${s.availMin}${s.availMax !== s.availMin ? '~' + s.availMax : ''}</b>명</div>`
+      : '<div class="n none">현황 입력 전</div>';
+    return `<div class="lab"><span class="tag">연구학교</span><h3>${esc(display(n))}</h3><span class="g">${g ? g + '급지' : ''}${s.filled && s.teachers ? ` · 교사 ${esc(s.teachers)}명` : ''}</span>${av}</div>`;
+  }).join('');
+}
+
+fetch('data.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+  data = d.schools.map(s => ({ ...s, grade: gradeOf(s.name), lab: LAB.includes(s.name) }));
+  summary(d.updated); render();
+}).catch(() => {
+  $('#ver').textContent = '현황을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+  $('#rows').innerHTML = '<tr><td colspan="6" class="nothing">현황을 불러오지 못했습니다.</td></tr>';
+});
+
 $('#q').addEventListener('input', render);
+$('#onlyAv').addEventListener('change', render);
 $('#onlyLab').addEventListener('change', render);
-render();
+$('#sort').addEventListener('change', render);
+$('#gseg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  gsel = b.dataset.g; document.querySelectorAll('#gseg button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
 </script>
 </body>
 </html>
