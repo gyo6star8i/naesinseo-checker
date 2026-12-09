@@ -5,9 +5,6 @@
    "no": "1",
    "name": "구미초등",
    "teachers": "24",
-   "avail": "1",
-   "availMin": 1,
-   "availMax": 1,
    "kinder": "1",
    "filled": true
   },
@@ -15,9 +12,6 @@
    "no": "2",
    "name": "광평초등",
    "teachers": "23",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "0",
    "filled": true
   },
@@ -25,9 +19,6 @@
    "no": "3",
    "name": "상모초등",
    "teachers": "37",
-   "avail": "0(3)",
-   "availMin": 0,
-   "availMax": 3,
    "kinder": "",
    "filled": true
   },
@@ -35,9 +26,6 @@
    "no": "4",
    "name": "선주초등",
    "teachers": "50",
-   "avail": "4",
-   "availMin": 4,
-   "availMax": 4,
    "kinder": "관외1",
    "filled": true
   },
@@ -45,9 +33,6 @@
    "no": "5",
    "name": "금오초등",
    "teachers": "44",
-   "avail": "4(9)",
-   "availMin": 4,
-   "availMax": 9,
    "kinder": "0",
    "filled": true
   },
@@ -55,9 +40,6 @@
    "no": "6",
    "name": "인동초등",
    "teachers": "25",
-   "avail": "1(3)",
-   "availMin": 1,
-   "availMax": 3,
    "kinder": "2",
    "filled": true
   },
@@ -65,9 +47,6 @@
    "no": "7",
    "name": "옥계초등",
    "teachers": "42",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "2",
    "filled": true
   },
@@ -75,9 +54,6 @@
    "no": "8",
    "name": "구평초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -85,9 +61,6 @@
    "no": "9",
    "name": "구미신평",
    "teachers": "14",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "1",
    "filled": true
   },
@@ -95,9 +68,6 @@
    "no": "10",
    "name": "도산초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -105,9 +75,6 @@
    "no": "11",
    "name": "비산초등",
    "teachers": "55",
-   "avail": "7",
-   "availMin": 7,
-   "availMax": 7,
    "kinder": "해당없음",
    "filled": true
   },
@@ -115,9 +82,6 @@
    "no": "12",
    "name": "송정초등",
    "teachers": "28",
-   "avail": "1",
-   "availMin": 1,
-   "availMax": 1,
    "kinder": "해당없음",
    "filled": true
   },
@@ -125,9 +89,6 @@
    "no": "13",
    "name": "지산초등",
    "teachers": "10",
-   "avail": "2",
-   "availMin": 2,
-   "availMax": 2,
    "kinder": "해당없음",
    "filled": true
   },
@@ -135,9 +96,6 @@
    "no": "14",
    "name": "신기초등",
    "teachers": "11",
-   "avail": "3",
-   "availMin": 3,
-   "availMax": 3,
    "kinder": "해당없음",
    "filled": true
   },
@@ -145,9 +103,6 @@
    "no": "15",
    "name": "형곡초등",
    "teachers": "28",
-   "avail": "5(8)",
-   "availMin": 5,
-   "availMax": 8,
    "kinder": "해당없음",
    "filled": true
   },
@@ -155,9 +110,6 @@
    "no": "16",
    "name": "황상초등",
    "teachers": "20",
-   "avail": "5(7)",
-   "availMin": 5,
-   "availMax": 7,
    "kinder": "해당없음",
    "filled": true
   },
@@ -165,9 +117,6 @@
    "no": "17",
    "name": "형일초등",
    "teachers": "18",
-   "avail": "1(3)",
-   "availMin": 1,
-   "availMax": 3,
    "kinder": "해당없음",
    "filled": true
   },
@@ -175,9 +124,6 @@
    "no": "18",
    "name": "도량초등",
    "teachers": "17(13)",
-   "avail": "1",
-   "availMin": 1,
-   "availMax": 1,
    "kinder": "해당없음",
    "filled": true
   },
@@ -185,9 +131,6 @@
    "no": "19",
    "name": "형남초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -195,9 +138,6 @@
    "no": "20",
    "name": "양포초등",
    "teachers": "27",
-   "avail": "3(17)",
-   "availMin": 3,
-   "availMax": 17,
    "kinder": "관내1",
    "filled": true
   },
@@ -205,9 +145,6 @@
    "no": "21",
    "name": "인의초등",
    "teachers": "26",
-   "avail": "0(7)",
-   "availMin": 0,
-   "availMax": 7,
    "kinder": "해당없음",
    "filled": true
   },
@@ -215,9 +152,6 @@
    "no": "22",
    "name": "야은초등",
    "teachers": "11",
-   "avail": "0(4)",
-   "availMin": 0,
-   "availMax": 4,
    "kinder": "해당없음",
    "filled": true
   },
@@ -225,9 +159,6 @@
    "no": "23",
    "name": "오태초등",
    "teachers": "19",
-   "avail": "0(1)",
-   "availMin": 0,
-   "availMax": 1,
    "kinder": "관외1",
    "filled": true
   },
@@ -235,9 +166,6 @@
    "no": "24",
    "name": "원남초등",
    "teachers": "26",
-   "avail": "0(5)",
-   "availMin": 0,
-   "availMax": 5,
    "kinder": "해당없음",
    "filled": true
   },
@@ -245,9 +173,6 @@
    "no": "25",
    "name": "구평남부",
    "teachers": "39",
-   "avail": "4(7)",
-   "availMin": 4,
-   "availMax": 7,
    "kinder": "해당없음",
    "filled": true
   },
@@ -255,9 +180,6 @@
    "no": "26",
    "name": "구미사곡",
    "teachers": "26",
-   "avail": "0(2)",
-   "availMin": 0,
-   "availMax": 2,
    "kinder": "해당없음",
    "filled": true
   },
@@ -265,9 +187,6 @@
    "no": "27",
    "name": "도봉초등",
    "teachers": "34",
-   "avail": "7(9)",
-   "availMin": 7,
-   "availMax": 9,
    "kinder": "해당없음",
    "filled": true
   },
@@ -275,9 +194,6 @@
    "no": "28",
    "name": "진평초등",
    "teachers": "34",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "해당없음",
    "filled": true
   },
@@ -285,9 +201,6 @@
    "no": "29",
    "name": "구미오산",
    "teachers": "12",
-   "avail": "1(5)",
-   "availMin": 1,
-   "availMax": 5,
    "kinder": "해당없음",
    "filled": true
   },
@@ -295,9 +208,6 @@
    "no": "30",
    "name": "천생초등",
    "teachers": "22",
-   "avail": "1(5)",
-   "availMin": 1,
-   "availMax": 5,
    "kinder": "관내1",
    "filled": true
   },
@@ -305,9 +215,6 @@
    "no": "31",
    "name": "구미왕산",
    "teachers": "47",
-   "avail": "0(1)",
-   "availMin": 0,
-   "availMax": 1,
    "kinder": "해당없음",
    "filled": true
   },
@@ -315,9 +222,6 @@
    "no": "32",
    "name": "구미봉곡",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -325,9 +229,6 @@
    "no": "33",
    "name": "정수초등",
    "teachers": "29",
-   "avail": "0(2)",
-   "availMin": 0,
-   "availMax": 2,
    "kinder": "해당없음",
    "filled": true
   },
@@ -335,9 +236,6 @@
    "no": "34",
    "name": "옥계동부",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -345,9 +243,6 @@
    "no": "35",
    "name": "해마루초",
    "teachers": "84",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "관외1",
    "filled": true
   },
@@ -355,9 +250,6 @@
    "no": "36",
    "name": "선산초등",
    "teachers": "33",
-   "avail": "5(7)",
-   "availMin": 5,
-   "availMax": 7,
    "kinder": "해당없음",
    "filled": true
   },
@@ -365,9 +257,6 @@
    "no": "37",
    "name": "무을초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -375,9 +264,6 @@
    "no": "38",
    "name": "옥성초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -385,9 +271,6 @@
    "no": "39",
    "name": "덕촌초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -395,9 +278,6 @@
    "no": "40",
    "name": "도개초등",
    "teachers": "",
-   "avail": "",
-   "availMin": null,
-   "availMax": null,
    "kinder": "",
    "filled": false
   },
@@ -405,9 +285,6 @@
    "no": "41",
    "name": "해평초등",
    "teachers": "10",
-   "avail": "0(3)",
-   "availMin": 0,
-   "availMax": 3,
    "kinder": "해당없음",
    "filled": true
   },
@@ -415,9 +292,6 @@
    "no": "42",
    "name": "산동초등",
    "teachers": "10",
-   "avail": "0(5)",
-   "availMin": 0,
-   "availMax": 5,
    "kinder": "해당없음",
    "filled": true
   },
@@ -425,9 +299,6 @@
    "no": "43",
    "name": "장천초등",
    "teachers": "10",
-   "avail": "1(5)",
-   "availMin": 1,
-   "availMax": 5,
    "kinder": "해당없음",
    "filled": true
   },
@@ -435,9 +306,6 @@
    "no": "44",
    "name": "고아초등",
    "teachers": "9",
-   "avail": "1(2)",
-   "availMin": 1,
-   "availMax": 2,
    "kinder": "해당없음",
    "filled": true
   },
@@ -445,9 +313,6 @@
    "no": "45",
    "name": "구운초등",
    "teachers": "10",
-   "avail": "1(4)",
-   "availMin": 1,
-   "availMax": 4,
    "kinder": "관내1(만기)",
    "filled": true
   },
@@ -455,9 +320,6 @@
    "no": "46",
    "name": "남계초등",
    "teachers": "8",
-   "avail": "1(1)",
-   "availMin": 1,
-   "availMax": 1,
    "kinder": "1",
    "filled": true
   },
@@ -465,9 +327,6 @@
    "no": "47",
    "name": "원호초등",
    "teachers": "52",
-   "avail": "12",
-   "availMin": 12,
-   "availMax": 12,
    "kinder": "관내1",
    "filled": true
   },
@@ -475,9 +334,6 @@
    "no": "48",
    "name": "문장초등",
    "teachers": "10",
-   "avail": "0(1)",
-   "availMin": 0,
-   "availMax": 1,
    "kinder": "특수1",
    "filled": true
   },
@@ -485,9 +341,6 @@
    "no": "49",
    "name": "구미문성",
    "teachers": "84",
-   "avail": "23(35)",
-   "availMin": 23,
-   "availMax": 35,
    "kinder": "",
    "filled": true
   },
@@ -495,9 +348,6 @@
    "no": "50",
    "name": "구미인덕",
    "teachers": "111",
-   "avail": "20(30)",
-   "availMin": 20,
-   "availMax": 30,
    "kinder": "1",
    "filled": true
   },
@@ -505,9 +355,6 @@
    "no": "51",
    "name": "구미신당",
    "teachers": "89",
-   "avail": "15(20)",
-   "availMin": 15,
-   "availMax": 20,
    "kinder": "관외1,관내3",
    "filled": true
   },
@@ -515,9 +362,6 @@
    "no": "52",
    "name": "구미원당",
    "teachers": "48",
-   "avail": "2(10)",
-   "availMin": 2,
-   "availMax": 10,
    "kinder": "",
    "filled": true
   }

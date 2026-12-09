@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """관내 내신 현황 시트(구글 시트, 링크 공개)를 CSV로 받아 참고 페이지용 JSON을 만든다.
 
-- 공개 허용 열만 가져온다(사용자 지정 2026-12-08): 교번, 학교명, 교사 수, 최소(최대) 전입 가능 수, 유치원 내신 희망.
+- 공개 허용 열만 가져온다(사용자 지정 2026-12-08): 교번, 학교명, 교사 수, 유치원 내신 희망.
+  전입 가능 수는 2026-12-09부터 비공개(사용자 지시).
   그 밖의 열(만기, 내신 희망, 유예, 교장·교감, 근평, 비교과 등)은 절대 옮기지 않는다.
 - 사용: python3 scripts/update_status.py [CSV파일] > status/data.json
   CSV 파일을 안 주면 시트에서 바로 내려받는다.
@@ -15,7 +16,7 @@ URL = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid=
 # 헤더 이름(줄바꿈·공백 제거 후 앞부분)으로 열을 찾는다. 열 순서가 바뀌어도 동작.
 COLS = {
     'no': '교번', 'name': '학교명', 'teachers': '교사수',
-    'avail': '최소전입가능', 'kinder': '유치원',
+    'kinder': '유치원',
 }
 
 def norm(s):
@@ -42,7 +43,7 @@ def main():
     idx = {}
     for k, key in COLS.items():
         for j, h in enumerate(head):
-            if h.startswith(key) or (k == 'avail' and key in h) or (k == 'teachers' and h.startswith('현원')):
+            if h.startswith(key) or (k == 'teachers' and h.startswith('현원')):
                 idx[k] = j; break
         else:
             sys.exit(f'열을 찾지 못함: {key}')
@@ -52,14 +53,12 @@ def main():
         name = get(r, 'name')
         if not name:
             continue
-        avail = get(r, 'avail'); amin, amax = num_pair(avail)
         kinder = get(r, 'kinder')
         out.append({
             'no': get(r, 'no'), 'name': name,
             'teachers': get(r, 'teachers'),
-            'avail': avail, 'availMin': amin, 'availMax': amax,
             'kinder': kinder,
-            'filled': any(get(r, k) for k in ('teachers', 'avail')),
+            'filled': bool(get(r, 'teachers')),
         })
     kst = timezone(timedelta(hours=9))
     json.dump({'updated': datetime.now(kst).strftime('%Y-%m-%d %H:%M'), 'schools': out},

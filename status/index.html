@@ -106,7 +106,7 @@ tr.empty .nm{font-weight:500}
 .kd{font-size:14px}
 .nothing{padding:40px;text-align:center;color:var(--sub)}
 
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
 .how div{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;font-size:14.5px;line-height:1.55;color:var(--sub)}
 .how b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--chk-soft);border-radius:18px;padding:16px 20px;margin:0 0 14px;font-size:15px;line-height:1.55}
@@ -151,7 +151,7 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   <header class="hero">
     <p class="eyebrow">2027. 3. 1.자 구미 관내 전보</p>
     <h1>학교별 내신 현황</h1>
-    <p class="lede">학교마다 전입 가능 인원과 유치원 내신 희망을 한눈에 봅니다. 희망학교를 고를 때 참고하세요.</p>
+    <p class="lede">학교마다 교사 수와 유치원 내신 희망, 연구학교를 한눈에 봅니다. 희망학교를 고를 때 참고하세요.</p>
     <p class="ver" id="ver">현황을 불러오는 중…</p>
   </header>
 
@@ -178,31 +178,27 @@ footer{margin:96px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font
   <section id="list">
     <div class="sec-h">
       <p class="eyebrow">학교별 현황</p>
-      <h2>전입 가능 인원</h2>
+      <h2>학교별 현황</h2>
       <p>각 학교가 입력한 현황입니다. 아직 입력하지 않은 학교는 회색으로 보입니다.</p>
     </div>
-    <div class="notice"><span>각 학교가 입력 중인 <b>참고용 집계</b>입니다. 내신 마감까지 계속 바뀌고, 최종 전보 결과와 다를 수 있습니다.</span></div>
+    <div class="notice"><span><b>전입 가능 인원은 공개하지 않습니다.</b> 구체적인 인원은 교감 선생님께 문의하세요. 아래는 각 학교가 입력 중인 참고용 집계로, 마감까지 계속 바뀔 수 있습니다.</span></div>
     <div class="bar">
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="학교 이름 검색" autocomplete="off"></label>
       <div class="seg" id="gseg" role="group" aria-label="급지"><button data-g="" class="on">전체</button><button data-g="1">1급지</button><button data-g="2">2급지</button><button data-g="3">3급지</button><button data-g="4">4급지</button><button data-g="5">5급지</button></div>
-      <label class="tg"><input type="checkbox" class="sw" id="onlyAv">전입 가능 학교만</label>
+      
       <label class="tg"><input type="checkbox" class="sw" id="onlyLab">연구학교만</label>
-      <select id="sort" aria-label="정렬"><option value="no">교번 순</option><option value="max">최대 전입 많은 순</option><option value="min">최소 전입 많은 순</option><option value="grade">급지 순</option></select>
+      <select id="sort" aria-label="정렬"><option value="no">교번 순</option><option value="t">교사 수 많은 순</option><option value="grade">급지 순</option></select>
     </div>
     <div class="tbl"><table>
-      <thead><tr><th class="num">교번</th><th>학교</th><th>급지</th><th class="num">교사 수</th><th>전입 가능 (최소~최대)</th><th>유치원 내신 희망</th></tr></thead>
+      <thead><tr><th class="num">교번</th><th>학교</th><th>급지</th><th class="num">교사 수</th><th>유치원 내신 희망</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
-    <div class="how">
-      <div><b>최소 전입 가능</b>학교가 확실히 생긴다고 본 빈자리입니다.</div>
-      <div><b>최대 전입 가능</b>내신 희망자가 모두 다른 학교로 옮길 때까지 생길 수 있는 빈자리입니다. 시트의 괄호 안 수입니다.</div>
-      <div><b>유치원 내신 희망</b>병설유치원 교사의 내신 희망 인원입니다. ‘해당없음’은 병설유가 없거나 희망자가 없는 학교입니다.</div>
-    </div>
+    <div class="how one"><div><b>유치원 내신 희망</b>병설유치원 교사의 내신 희망 인원입니다. ‘해당없음’은 병설유가 없거나 희망자가 없는 학교입니다.</div></div>
   </section>
 
   <footer>
     학교별 입력 시트를 1시간마다 확인해 바뀐 내용이 있으면 새로 반영합니다. 위의 시각은 내용이 마지막으로 바뀐 때입니다.<br>
-    공개하는 항목은 교번, 학교명, 교사 수, 최소(최대) 전입 가능 수, 유치원 내신 희망뿐입니다. 더 자세한 내용은 교감 선생님께 문의하세요. 급지는 2026학년도 인사급지표 기준입니다.
+    공개하는 항목은 교번, 학교명, 교사 수, 유치원 내신 희망뿐입니다. 전입 가능 인원은 공개하지 않습니다. 더 자세한 내용은 교감 선생님께 문의하세요. 급지는 2026학년도 인사급지표 기준입니다.
   </footer>
 </main>
 
@@ -230,27 +226,20 @@ function render() {
   let list = data.filter(s =>
     (!q || s.name.includes(q) || display(s.name).includes(q)) &&
     (!gsel || s.grade === +gsel) &&
-    (!$('#onlyAv').checked || (s.availMax || 0) > 0) &&
     (!$('#onlyLab').checked || s.lab));
   const k = $('#sort').value, v = x => x == null ? -1 : x;
-  if (k === 'max') list.sort((a, b) => v(b.availMax) - v(a.availMax) || v(b.availMin) - v(a.availMin));
-  if (k === 'min') list.sort((a, b) => v(b.availMin) - v(a.availMin) || v(b.availMax) - v(a.availMax));
+  const tn = x => parseInt(x.teachers) || -1;
+  if (k === 't') list.sort((a, b) => tn(b) - tn(a));
   if (k === 'grade') list.sort((a, b) => (a.grade || 9) - (b.grade || 9) || +a.no - +b.no);
-  const top = Math.max(1, ...data.map(s => s.availMax || 0));
   $('#rows').innerHTML = list.length ? list.map(s => {
     const lab = s.lab ? '<span class="pill lab2">연구학교</span>' : '';
     const g = s.grade ? `<span class="gd">${s.grade}급지</span>` : '<span class="muted">—</span>';
-    if (!s.filled) return `<tr class="empty"><td class="num c-no">${esc(s.no)}</td><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td><td colspan="3" data-l="현황">아직 입력 전</td></tr>`;
-    let av = '<span class="muted">미입력</span>';
-    if (s.availMin != null) {
-      const t = s.availMin === s.availMax ? `${s.availMin}명` : `${s.availMin}<small>~${s.availMax}명</small>`;
-      av = `<div class="av"><span class="t">${t}</span><span class="track"><i class="max" style="width:${s.availMax / top * 100}%"></i><i class="min" style="width:${s.availMin / top * 100}%"></i></span></div>`;
-    }
+    if (!s.filled) return `<tr class="empty"><td class="num c-no">${esc(s.no)}</td><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td><td colspan="2" data-l="현황">아직 입력 전</td></tr>`;
     const kd = s.kinder ? esc(s.kinder) : '<span class="muted">—</span>';
     return `<tr><td class="num c-no">${esc(s.no)}</td><td class="nm c-name">${esc(display(s.name))}${lab}</td><td class="c-gd">${g}</td>` +
       `<td class="num" data-l="교사 수">${esc(s.teachers) || '—'}</td>` +
-      `<td class="c-av" data-l="전입 가능">${av}</td><td class="kd" data-l="유치원 내신 희망">${kd}</td></tr>`;
-  }).join('') : '<tr><td colspan="6" class="nothing">조건에 맞는 학교가 없습니다.</td></tr>';
+      `<td class="kd" data-l="유치원 내신 희망">${kd}</td></tr>`;
+  }).join('') : '<tr><td colspan="5" class="nothing">조건에 맞는 학교가 없습니다.</td></tr>';
 }
 
 function summary(updated) {
@@ -258,16 +247,14 @@ function summary(updated) {
   $('#ver').innerHTML = `마지막 변경 <b>${esc(updated)}</b> · 1시간마다 갱신`;
   $('#keys').innerHTML = [
     [`${filled.length}<small>/ ${data.length}교</small>`, '현황을 입력한 학교'],
-    [`${sum('availMin')}<small>명</small>`, '최소 전입 가능 합계'],
-    [`${sum('availMax')}<small>명</small>`, '최대 전입 가능 합계'],
+    [`${data.reduce((a, s) => a + (parseInt(s.teachers) || 0), 0)}<small>명</small>`, '입력된 교사 수 합계'],
+    [`${LAB.length}<small>교</small>`, '연구학교'],
     [`${data.reduce((a, s) => a + kidsNum(s.kinder), 0)}<small>명</small>`, '유치원 내신 희망 합계'],
   ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
   $('#labGrid').innerHTML = LAB.map(n => {
     const s = data.find(x => x.name === n) || { name: n, filled: false };
     const g = gradeOf(n);
-    const av = s.filled && s.availMin != null
-      ? `<div class="n">전입 가능 <b>${s.availMin}${s.availMax !== s.availMin ? '~' + s.availMax : ''}</b>명</div>`
-      : '<div class="n none">현황 입력 전</div>';
+    const av = '<div class="n none">전입 가능 인원은 교감 선생님께 문의</div>';
     return `<div class="lab"><span class="tag">연구학교</span><h3>${esc(display(n))}</h3><span class="g">${g ? g + '급지' : ''}${s.filled && s.teachers ? ` · 교사 ${esc(s.teachers)}명` : ''}</span>${av}</div>`;
   }).join('');
 }
@@ -277,7 +264,7 @@ fetch('data.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status;
   summary(d.updated); render();
 }).catch(() => {
   $('#ver').textContent = '현황을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
-  $('#rows').innerHTML = '<tr><td colspan="6" class="nothing">현황을 불러오지 못했습니다.</td></tr>';
+  $('#rows').innerHTML = '<tr><td colspan="5" class="nothing">현황을 불러오지 못했습니다.</td></tr>';
 });
 
 $('#q').addEventListener('input', render);
