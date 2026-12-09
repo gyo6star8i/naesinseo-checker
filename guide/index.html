@@ -279,12 +279,13 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
         <ol class="acts">
           <li><div>인사기록이 조회되면 <span class="ui g">개인신상</span> 탭을 누릅니다.</div></li>
           <li><div>생활근거지를 확인하고, 틀렸으면 고친 뒤 <span class="ui">저장</span>합니다.
-            <ul><li>시 이름 두 자 + 띄어쓰기 + 동(읍·면) 이름: <code>구미 송정</code>, <code>구미 고아</code>, <code>대구 수성</code></li></ul></div></li>
+            <ul><li>시 이름 두 자 + 띄어쓰기 + 동(읍·면) 이름: <code>구미 송정</code>, <code>구미 고아</code></li>
+            <li>대구는 구·군 이름을 두 글자로: <code>대구 수성</code>, <code>대구 달서</code>, <code>대구 북구</code>, <code>대구 중구</code> (<s>대구 수성구</s>, <s>대구 북</s>는 틀림)</li></ul></div></li>
           <li><div>부부교원이면 부부교원 <b>‘예’</b>를 선택합니다. 내신서 참고사항에도 꼭 적습니다.</div></li>
           <li><div>경력·포상·연구실적이 인사기록에 빠져 있으면 학교 인사담당자에게 먼저 등록을 요청합니다. 인사기록에 있어야 내신서에서 ‘찾기’로 불러올 수 있습니다.</div></li>
         </ol>
         <div class="box local"><h4>구미 관내 기준</h4><ul>
-          <li>동 이름은 <b>두 자</b>로 씁니다. <code>구미 원평동</code>, <code>구미시 송정동</code>, <code>구미송정</code>, <code>대구광역시 수성구</code>는 고쳐야 합니다.</li>
+          <li>동 이름은 <b>두 자</b>로 씁니다. <code>구미 원평동</code>, <code>구미시 송정동</code>, <code>구미송정</code>, <code>대구광역시 수성구</code>, <code>대구 수성구</code>, <code>대구 북</code>은 고쳐야 합니다.</li>
           <li>동 이름이 원래 세 자 이상이면 그대로 쓰되, 교감 선생님께 한 번 더 확인받습니다.</li></ul></div>
       </article>
 
@@ -306,23 +307,27 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
         <p class="lead"><span class="ui g">추가기본사항</span> 탭에서 입력하고 저장하면, 인사기록을 바탕으로 전보기본사항이 만들어집니다.</p>
         <ol class="acts">
           <li><div><b>전보사유</b>를 고릅니다. 만기·희망·특례·조정(희망)·조정(조정)·기타 중 하나.
-            <ul><li>만기면 <b>[하처]에 체크</b>합니다(유보/하처 칸에 ‘하처가’).</li>
+            <ul><li>만기·조정이면 6개 학교를 희망하고 <b>[하처]에 체크</b>합니다(유보/하처 칸에 ‘하처가’).</li>
+            <li>유예를 신청해도 전보사유는 <b>‘만기’</b>로 고르고, 참고사항에 <code>유예(정년1년이내)</code>처럼 적습니다.</li>
             <li>징계·유임 곤란자는 ‘기타’를 고르고 희망학교 없이 ‘하처가’로 냅니다.</li>
             <li>정원 감축 조정 대상: 희망도 함께 하면 ‘조정(희망)’, 조정만 하면 ‘조정(조정)’.</li></ul></div></li>
           <li><div>순회교사희망여부·특수학급교사여부를 ‘예/아니오’로 고르고, <b>참고사항(비고)</b>을 적습니다.
             <ul><li>부부(형제) 동시 내신: <code>부부동시(○○초, 성명)</code></li>
             <li>만기자 특례 내신: <code>특례동시</code></li>
-            <li>타시·도 교류·교환 내신을 낸 경우에만 타시도 내신 기관명에 시·도명(예: 대구)을 적습니다.</li></ul></div></li>
+            <li>타시·도 교류·교환 내신을 낸 경우에만 타시도 칸에 시·도 이름 <b>두 글자</b>를 적습니다(예: <code>대구</code>, <code>경기</code>. <s>대구광역시</s>는 틀림).</li></ul></div></li>
           <li><div><b>첨부물1~5</b>를 적습니다.
-            <ul><li>첨부물1: <code>특수경력점및가산점확인서1부</code> (모든 내신자)</li>
-            <li>가산점이 있으면: <code>특수경력점및가산점대상자명부○부</code></li>
+            <ul><li><b>띄어쓰기 없이</b> 입력합니다.</li>
+            <li>첨부물1: <code>특수경력점및가산점확인서1부</code> (모든 내신자. 연속 경력이면 2부 이상)</li>
+            <li>가산점이 있으면: <code>특수경력점및가산점부여대상자명부○부</code> (‘부여’를 넣어 씁니다. 빠지면 점검기에서 [확인]이 나옵니다)</li>
+            <li><code>인사기록카드사본1부</code>는 적지 않습니다.</li>
             <li>인사기록에 없는 실적만 사본 이름을 적습니다(예: <code>표창장사본1부</code>). 인사기록카드에 있는 가산점은 적지 않습니다.</li>
             <li>특례 신청자는 특례 증빙서류도 적습니다.</li></ul></div></li>
           <li><div><span class="ui">저장</span>을 누릅니다. 저장 뒤에도 <span class="ui">수정</span>으로 바꿀 수 있습니다.</div></li>
         </ol>
         <div class="box err"><h4>제출 뒤 되돌아오는 대표 오류</h4><ul>
           <li>첨부물에 ‘특수경력점및가산점확인서1부’가 없음</li>
-          <li>전보사유가 만기인데 ‘하처가’가 없음</li></ul></div>
+          <li>전보사유가 만기·조정인데 ‘하처가’가 없음</li>
+          <li>첨부물에 띄어쓰기, ‘인사기록카드사본1부’ 기재</li></ul></div>
       </article>
 
       <article class="st" data-t="전보기본사항">
@@ -433,7 +438,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
             <td>① 구미교육상 수상자 ② 학교 경영 실적(과학·체육·특기적성·영재) ③ 연구학교 업무 ④ 특수교육 자격교사 ⑤ 교육지원청 소속 센터 근무 ⑥ 정원 조정 ⑦ 부부교원 4급지 이하 희망 ⑧ 특수교육지원센터 2년 이상</td></tr>
           </tbody></table>
           <p style="margin-top:8px">도 작성요령의 ‘인사관리지침 제18조·제20조’ 번호는 청간 전보용이므로 쓰지 않습니다.</p></div>
-        <div class="box warn"><h4>만기자가 유예·특례를 신청할 때</h4><p>유예·특례 내신서를 <b>먼저</b> 작성·출력한 뒤, 만기자 내신서를 다시 작성해 출력·저장합니다. 유예는 서식2, 특례는 서식4·5를 따로 냅니다. 부양 증빙(가족 주민등록)은 2026. 2. 28. 이전 것이어야 합니다.</p></div>
+        <div class="box warn"><h4>만기자가 유예·특례를 신청할 때</h4><p>유예 신청자도 추가기본사항의 전보사유는 <b>‘만기’</b>로 두고 참고사항에 <code>유예(사유)</code>를 적습니다. 유예·특례 내신서를 <b>먼저</b> 작성·출력한 뒤, 만기자 내신서를 다시 작성해 출력·저장합니다. 유예는 서식2, 특례는 서식4·5를 따로 냅니다. 부양 증빙(가족 주민등록)은 2026. 2. 28. 이전 것이어야 합니다.</p></div>
       </article>
 
       <article class="st" data-t="출력·점검·제출">
@@ -478,7 +483,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
     <div class="r"><b>특수경력점 상한</b><span class="p">3점</span><span class="q">4점(1년 0.5점)</span></div>
     <div class="r"><b>근무희망지</b><span class="p">희망교육지원청·구역(4구역 우선 등)</span><span class="q">관내 희망학교 4·6·1교</span></div>
     <div class="r"><b>유예·특례 근거</b><span class="p">인사관리지침 제20조·제18조</span><span class="q">구미 인사관리기준 제10조·제9조</span></div>
-    <div class="r"><b>생활근거지</b><span class="p">읍·면·동 3자 이내</span><span class="q">시 두 자 + 동 두 자(예: 구미 송정)</span></div>
+    <div class="r"><b>생활근거지</b><span class="p">읍·면·동 3자 이내</span><span class="q">시 두 자 + 동 두 자(예: 구미 송정, 대구 수성, 대구 북구)</span></div>
   </div>
 </section>
 
@@ -497,13 +502,13 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
       <div class="ex"><span class="k x">틀림</span><span class="v">3급지 1년 9월 · 년평정점 3.00(1년만)</span><span class="k o">바름</span><span class="v">2년으로 계산해 <b>6.0</b></span></div>
       <p>2025학년도 이전은 6개월 이상 1년, 미만은 버립니다.</p></div>
     <div class="mi"><p class="where">전보기본사항 · 생활근거지</p><h3>시·동 글자를 붙이거나 주소를 길게 입력</h3>
-      <div class="ex"><span class="k x">틀림</span><span class="v"><s>구미시 송정동</s> · <s>구미송정</s> · <s>대구광역시 수성구</s></span><span class="k o">바름</span><span class="v"><b>구미 송정</b> · <b>대구 수성</b></span></div></div>
+      <div class="ex"><span class="k x">틀림</span><span class="v"><s>구미시 송정동</s> · <s>구미송정</s> · <s>대구 수성구</s> · <s>대구 북</s></span><span class="k o">바름</span><span class="v"><b>구미 송정</b> · <b>대구 수성</b> · <b>대구 북구</b></span></div></div>
     <div class="mi"><p class="where">전보기본사항 · 총교육경력</p><h3>교직근속경력과 다르게 입력</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">총교육경력 11년 3월 / 교직근속경력 9년 0월</span><span class="k o">바름</span><span class="v">총교육경력 <b>9년 0월</b></span></div></div>
-    <div class="mi"><p class="where">추가기본사항 · 하처</p><h3>만기인데 하처 체크 누락</h3>
+    <div class="mi"><p class="where">추가기본사항 · 하처</p><h3>만기·조정인데 하처 체크 누락</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">전보사유 만기 · 유보/하처 (빈칸)</span><span class="k o">바름</span><span class="v">[하처] 체크 → <b>하처가</b></span></div></div>
     <div class="mi"><p class="where">추가기본사항 · 첨부물</p><h3>가산점확인서를 첨부물에 안 적음</h3>
-      <div class="ex"><span class="k x">틀림</span><span class="v">첨부물1 (빈칸)</span><span class="k o">바름</span><span class="v">첨부물1 <b>특수경력점및가산점확인서1부</b></span></div></div>
+      <div class="ex"><span class="k x">틀림</span><span class="v">첨부물1 (빈칸) · <s>인사기록카드사본1부</s></span><span class="k o">바름</span><span class="v"><b>특수경력점및가산점확인서1부</b> · <b>특수경력점및가산점부여대상자명부2부</b></span></div></div>
     <div class="mi"><p class="where">근무경력환산점</p><h3>전임교 경력이나 2022. 3. 1. 이전 경력 입력</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">전임교 행 포함 · 2021.03.01부터 입력</span><span class="k o">바름</span><span class="v"><b>현임교</b>, <b>2022.03.01 이후</b>만</span></div></div>
     <div class="mi"><p class="where">근무경력환산점 · 휴직</p><h3>자율연수휴직을 파견처럼 급지1로 입력</h3>
@@ -574,13 +579,13 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
     <div class="prog"><b id="pc">0 / 10</b><div class="bar"><i id="pb"></i></div></div>
     <ul class="chk" id="chk">
       <li><label><input type="checkbox" class="sw"><span>관내전보(구미) 개요로 작성했다.</span></label></li>
-      <li><label><input type="checkbox" class="sw"><span>생활근거지를 ‘구미 송정’처럼 썼다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>생활근거지를 ‘구미 송정’, ‘대구 수성’, ‘대구 북구’처럼 썼다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>총교육경력과 교직근속경력이 같다.</span></label></li>
-      <li><label><input type="checkbox" class="sw"><span>만기자는 하처에 체크했다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>만기·조정이면 하처에 체크했다. 유예도 전보사유는 만기로 하고 참고사항에 적었다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>경력점에 현임교 2022. 3. 1. 이후 경력만 넣고, 2026. 3. 1. 전후를 나눴다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>2025학년도 이전 1년 미만 기간을 6개월 기준으로 고쳤다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>포상점·연구실적점은 1종만, 특수경력점은 4점 이하다.</span></label></li>
-      <li><label><input type="checkbox" class="sw"><span>첨부물1에 ‘특수경력점및가산점확인서1부’를 적었다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>첨부물1에 ‘특수경력점및가산점확인서1부’를 띄어쓰기 없이 적었다(인사기록카드사본은 안 적음).</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>희망학교 수가 전보사유에 맞고 현임교·중복이 없다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>내신서-프리폼 PDF를 자가 점검기에 올려 [수정] 항목을 모두 고쳤다.</span></label></li>
     </ul>

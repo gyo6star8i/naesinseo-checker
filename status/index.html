@@ -268,7 +268,6 @@ fetch('data.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status;
 });
 
 $('#q').addEventListener('input', render);
-$('#onlyAv').addEventListener('change', render);
 $('#onlyLab').addEventListener('change', render);
 $('#sort').addEventListener('change', render);
 $('#gseg').addEventListener('click', e => {
