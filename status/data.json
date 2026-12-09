@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 22:44",
+ "updated": "2026-12-09 09:39",
  "schools": [
   {
    "no": "1",
@@ -53,9 +53,9 @@
   {
    "no": "8",
    "name": "구평초등",
-   "teachers": "",
-   "kinder": "",
-   "filled": false
+   "teachers": "15",
+   "kinder": "해당없음",
+   "filled": true
   },
   {
    "no": "9",
@@ -67,9 +67,9 @@
   {
    "no": "10",
    "name": "도산초등",
-   "teachers": "",
-   "kinder": "",
-   "filled": false
+   "teachers": "42",
+   "kinder": "해당없음",
+   "filled": true
   },
   {
    "no": "11",
@@ -130,9 +130,9 @@
   {
    "no": "19",
    "name": "형남초등",
-   "teachers": "",
-   "kinder": "",
-   "filled": false
+   "teachers": "15",
+   "kinder": "조정1",
+   "filled": true
   },
   {
    "no": "20",
