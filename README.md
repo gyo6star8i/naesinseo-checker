@@ -22,7 +22,7 @@
 | `src/core.js` | PDF 파싱과 점검 규칙. 급지표·기준일·포상 배점은 맨 위 `CONFIG`에서 수정 |
 | `src/ui.html` | 화면 |
 | `guide/index.html` | 교사용 내신서 작성 가이드. 오른쪽 위에서 자가 점검기와 서로 바로가기 (https://gyo6star8i.github.io/naesinseo-checker/guide/) |
-| `status/index.html` | 관내 학교별 내신 현황. 공개 항목은 교번·학교명·교사 수·최소(최대) 전입 가능 수·유치원 내신 희망만. 연구학교 표시 |
+| `status/index.html` | 관내 학교별 내신 현황. 공개 항목은 교번·학교명·교사 수·유치원 내신 희망만(전입 가능 수 비공개). 연구학교 표시 |
 | `scripts/update_status.py` | 현황 시트에서 공개 허용 열만 골라 `status/data.json`을 만드는 스크립트. `.github/workflows/update-status.yml`이 1시간마다 실행 |
 | `src/build.py` | `core.js`·`ui.html`·pdf.js를 합쳐 단일 HTML을 만드는 스크립트 |
 | `docs/내신서_양식구조.md` | 내신서 양식 분석 메모 |
