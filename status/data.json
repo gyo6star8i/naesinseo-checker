@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 19:09",
+ "updated": "2026-12-15 00:32",
  "schools": [
   {
    "no": "1",
@@ -123,7 +123,7 @@
   {
    "no": "18",
    "name": "도량초등",
-   "teachers": "17(13)",
+   "teachers": "13",
    "kinder": "해당없음",
    "filled": true
   },
@@ -144,16 +144,16 @@
   {
    "no": "21",
    "name": "인의초등",
-   "teachers": "26",
+   "teachers": "11",
    "kinder": "해당없음",
    "filled": true
   },
   {
    "no": "22",
    "name": "야은초등",
-   "teachers": "11",
+   "teachers": "",
    "kinder": "해당없음",
-   "filled": true
+   "filled": false
   },
   {
    "no": "23",
