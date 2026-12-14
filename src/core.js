@@ -163,9 +163,21 @@ function clusterRows(items, tol = 8) {
   return rows;
 }
 
+// 한 칸 안의 글자 조각을 이어 붙인다. 같은 줄의 조각은 공백으로, 칸 폭 때문에 다음 줄로
+// 넘어간 조각은 공백 없이 붙인다(나이스 PDF는 실제 띄어쓰기를 한 조각 안에 그대로 담음).
+function joinCell(parts) {
+  const s = [...parts].sort((a, b) => a.y - b.y);
+  const lines = [];
+  for (const it of s) {
+    const ln = lines[lines.length - 1];
+    if (ln && Math.abs(it.y - ln.y) <= 2) ln.items.push(it); else lines.push({ y: it.y, items: [it] });
+  }
+  return lines.map(l => l.items.sort((a, b) => a.x - b.x).map(it => it.str).join(' ')).join('');
+}
+
 function labelValues(items, labels) {
   const L = new Set(labels.map(nz));
-  const out = {};
+  const out = {}, parts = {};
   let slots = [];
   for (const row of clusterRows(items)) {
     const labs = row.items.filter(it => L.has(nz(it.str)));
@@ -176,9 +188,10 @@ function labelValues(items, labels) {
     for (const it of row.items) {
       if (L.has(nz(it.str))) continue;
       const slot = slots.find(s => it.x >= s.x0 - 3 && it.x < s.x1) || null;
-      if (slot) out[slot.label] = (out[slot.label] ? out[slot.label] + ' ' : '') + it.str;
+      if (slot) (parts[slot.label] = parts[slot.label] || []).push(it);
     }
   }
+  for (const k in parts) out[k] = joinCell(parts[k]);
   return out;
 }
 
@@ -208,8 +221,9 @@ function tableRows(items, cols, anchorKey, anchorRe, headerBottom, stopRe) {
     for (const r of rows) if (Math.abs(r.y - it.y) <= 10 && (!best || Math.abs(r.y - it.y) < Math.abs(best.y - it.y))) best = r;
     if (!best) continue;
     const c = nearestCol(cols, it.cx);
-    best.cells[c.key] = (best.cells[c.key] ? best.cells[c.key] + ' ' : '') + it.str;
+    ((best.parts = best.parts || {})[c.key] = best.parts[c.key] || []).push(it);
   }
+  for (const r of rows) { for (const k in r.parts || {}) r.cells[k] = joinCell(r.parts[k]); delete r.parts; }
   // 합계 행
   let sum = null;
   if (stopItem) {
