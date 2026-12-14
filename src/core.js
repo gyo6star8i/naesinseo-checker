@@ -385,7 +385,9 @@ function check(d) {
     if (!rg && !nz(b[yk])) continue;
     if (!rg || ym == null) { add('A8', '확인', `전보기본사항 ${n}`, `${n} 근무기간 또는 근무년월을 읽지 못했습니다(기간: ${b[pk] || '없음'}, 년월: ${b[yk] || '없음'}).`); a8bad++; continue; }
     const m = monthsBetween(rg.s, rg.e);
-    if (m !== ym) { add('A8', '오류', `전보기본사항 ${n}근무년월`, `${n} 근무기간(${rg.s.str}~${rg.e.str})은 ${ymStr(m)}인데 근무년월이 ${ymStr(ym)}로 기재되어 있습니다.`, ymStr(m)); a8bad++; }
+    // 근무년월이 근무기간보다 짧으면 질병휴직 등 경력 미산입 기간이 있을 수 있으므로 [확인], 길면 [수정]
+    if (ym < m) { add('A8', '확인', `전보기본사항 ${n}근무년월`, `${n} 근무기간(${rg.s.str}~${rg.e.str})은 ${ymStr(m)}인데 근무년월이 ${ymStr(ym)}로 ${(m - ym) >= 12 ? ymStr(m - ym) : (m - ym) + '개월'} 짧게 기재되어 있습니다. 질병휴직 등 경력에 산입되지 않는 기간이 있다면 그대로 두고, 그런 기간이 없다면 ${ymStr(m)}로 고쳐 주세요.`); a8bad++; }
+    else if (ym > m) { add('A8', '오류', `전보기본사항 ${n}근무년월`, `${n} 근무기간(${rg.s.str}~${rg.e.str})은 ${ymStr(m)}인데 근무년월이 ${ymStr(ym)}로 근무기간보다 길게 기재되어 있습니다.`, ymStr(m)); a8bad++; }
   }
   if (!a8bad) add('A8', '통과', '기본사항 기간·년월', '모두 일치');
   if (curR && dkey(curR.e) !== dkey(base)) add('A8', '확인', '전보기본사항 현임교근무기간', `현임교 근무기간 종료일이 ${curR.e.str}입니다. 기준일(${base.str})과 다릅니다.`);
