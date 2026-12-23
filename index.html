@@ -288,14 +288,14 @@ const CONFIG = {
     { re: /교육감|도지사|시장|총장/, pt: 1.5 },
     { re: /교육장|연수원장|직속기관장/, pt: 1.0 },
   ],
-  // 가산점 구분별 상한(별표1 1-나, 3)
+  // 가산점 구분별 상한(별표1 1-나, 3). re는 내신서의 ‘가산구분’ 칸에 적용
   bonusCaps: [
     { re: /집단/, cap: 3, name: '집단활동 실적점' },
     { re: /특수경력/, cap: 4, name: '특수경력점' },
     { re: /특수가산/, cap: 2, name: '특수가산점' },
     { re: /장애/, cap: 2, name: '장애인 교사 가산점' },
     { re: /연구/, cap: 5, name: '연구실적점' },
-    { re: /표창|포상/, cap: 2.5, name: '포상점' },
+    { re: /표창|포상|훈장|포장/, cap: 2.5, name: '포상점' },
   ],
   validReasons: ['희망', '만기', '특례', '조정', '기타', '비정기', '유예'],
 };
@@ -326,6 +326,14 @@ function addDay(d) {
 function subDay(d) {
   const t = new Date(Date.UTC(d.y, d.m - 1, d.d - 1));
   return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+/* 가산점 종류는 가산구분으로만 판단. 집단활동실적점의 가산항목에도 ‘우수교(교육감표창)’, ‘연구학교’가 들어가므로
+   항목 이름은 가산구분 칸이 비었을 때만, 괄호 안을 빼고 참고한다. */
+function bonusKind(r) {
+  const cat = nz(r.cat);
+  if (!cat && /우수교|우수학교|우수유치원|연구학교|중심학교/.test(nz(r.item))) return '집단활동 실적점';
+  const c = CONFIG.bonusCaps.find(x => x.re.test(cat || nz(r.item).replace(/\(.*?\)/g, '')));
+  return c ? c.name : null;
 }
 /* 역법 계산(민법 제160조): 시작일~종료일(종료일 포함) 개월수, 1개월 미만 버림 */
 function monthsBetween(s, e) {
@@ -746,7 +754,7 @@ function check(d) {
 
   // 가산점 A15~A17, A19
   const bon = d.bonus.rows;
-  const awards = bon.filter(r => /표창|포상|훈장|포장/.test(r.cat + r.item));
+  const awards = bon.filter(r => bonusKind(r) === '포상점');
   if (awards.length > 1) add('A15', '오류', '가산점', `포상점이 ${awards.length}건 입력되어 있습니다. 포상점은 유리한 1종만 인정합니다.`);
   for (const a of awards) {
     const rule = CONFIG.awardPoints.find(p => p.re.test(nz(a.item)));
@@ -754,9 +762,9 @@ function check(d) {
     else if (!eq(rule.pt, a.pt)) add('A15', '오류', `가산점 ‘${a.item}’`, `평정점이 ${fmt3(a.pt)}점으로 기재되어 있으나 ${a.item}은 ${rule.pt}점입니다(별표1 3-다).`, `${rule.pt}점`);
     else add('A15', '통과', `포상점 ${a.item}`, `${fmt1(rule.pt)}점`);
   }
-  if (awards.length && bon.some(r => /연구/.test(r.cat + r.item))) add('A15', '오류', '가산점', '포상점과 연구실적점은 중복 산정할 수 없습니다. 유리한 1종만 인정합니다.');
+  if (awards.length && bon.some(r => bonusKind(r) === '연구실적점')) add('A15', '오류', '가산점', '포상점과 연구실적점은 중복 산정할 수 없습니다. 유리한 1종만 인정합니다.');
   const capGroups = {};
-  for (const r of bon) { const c = CONFIG.bonusCaps.find(x => x.re.test(r.cat + r.item)); if (c) { capGroups[c.name] = capGroups[c.name] || { c, s: 0 }; capGroups[c.name].s += r.pt; } }
+  for (const r of bon) { const k = bonusKind(r), c = CONFIG.bonusCaps.find(x => x.name === k); if (c) { capGroups[c.name] = capGroups[c.name] || { c, s: 0 }; capGroups[c.name].s += r.pt; } }
   for (const k of Object.keys(capGroups)) { const g = capGroups[k]; if (g.s > g.c.cap + 0.005) add('A16', '오류', '가산점', `${k} 합이 ${fmt3(g.s)}점으로 상한(${g.c.cap}점)을 넘습니다.`); }
   const bsum = bon.reduce((s, r) => s + r.pt, 0);
   const bs = d.bonus.sum;
