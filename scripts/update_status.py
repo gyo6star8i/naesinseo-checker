@@ -31,6 +31,14 @@ def num_pair(s):
     a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else a
     return a, b
 
+def find_no_by_position(rows, hi, name_col):
+    """'교번' 제목이 지워진 경우: 학교명 바로 왼쪽 열이 제목은 비고 값은 모두 번호일 때만 교번으로 본다."""
+    j = name_col - 1
+    if j < 0 or norm(rows[hi][j]):
+        return None
+    vals = [norm(r[j]) for r in rows[hi + 1:] if len(r) > name_col and norm(r[name_col])]
+    return j if vals and all(re.fullmatch(r'\d+', v) for v in vals) else None
+
 def main():
     if len(sys.argv) > 1:
         text = open(sys.argv[1], encoding='utf-8-sig').read()
@@ -46,6 +54,11 @@ def main():
             if h.startswith(key) or (k == 'teachers' and h.startswith('현원')):
                 idx[k] = j; break
         else:
+            if k == 'no':
+                j = find_no_by_position(rows, hi, head.index('학교명'))
+                if j is not None:
+                    idx[k] = j
+                    continue
             sys.exit(f'열을 찾지 못함: {key}')
     get = lambda r, k: (r[idx[k]].strip() if idx[k] < len(r) else '')
     out = []
