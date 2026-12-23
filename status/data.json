@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 21:36",
+ "updated": "2026-12-23 14:16",
  "schools": [
   {
    "no": "1",
@@ -235,9 +235,9 @@
   {
    "no": "34",
    "name": "옥계동부",
-   "teachers": "",
-   "kinder": "",
-   "filled": false
+   "teachers": "48",
+   "kinder": "해당없음",
+   "filled": true
   },
   {
    "no": "35",
