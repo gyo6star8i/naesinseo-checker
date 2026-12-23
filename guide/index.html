@@ -390,7 +390,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
         <div class="tbl" style="margin-top:20px"><table>
           <thead><tr><th>구분</th><th>배점·상한</th><th>주의</th></tr></thead>
           <tbody>
-            <tr><td class="g">포상점</td><td>훈장·포장·대통령·국무총리·모범공무원 2.5 / 장관 2.0 / 교육감·도지사·시장 1.5 / 교육장 1.0</td><td>가산구분 ‘표창’은 <b>개인 표창</b>만, 유리한 <b>1종만</b>. 포상점과 연구실적점은 둘 중 하나만</td></tr>
+            <tr><td class="g">포상점</td><td>훈장·포장·대통령·국무총리·모범공무원 2.5 / 장관 2.0 / 교육감·도지사·시장 1.5 / 교육장 1.0</td><td>가산구분 ‘표창’은 <b>개인 표창</b>만, 유리한 <b>1종만</b>. 같은 실적을 연구실적점과 중복 산정 불가</td></tr>
             <tr><td class="g">연구실적점</td><td>상한 5점</td><td>같은 실적을 포상점과 중복 산정 불가</td></tr>
             <tr><td class="g">특수경력점</td><td>1년 0.5점, <b>상한 4점</b></td><td>2025학년도 이전 / 2026학년도 이후 항목을 나눠 입력</td></tr>
             <tr><td class="g">집단활동 실적점</td><td>상한 3점</td><td>실적이 있는 동안 근무한 기간(휴직 제외). 학교가 받은 기관 표창(예: 학부모학교참여운영우수교)은 ‘표창’이 아니라 여기에 입력</td></tr>
@@ -513,7 +513,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
       <div class="ex"><span class="k x">틀림</span><span class="v">전임교 행 포함 · 2021.03.01부터 입력</span><span class="k o">바름</span><span class="v"><b>현임교</b>, <b>2022.03.01 이후</b>만</span></div></div>
     <div class="mi"><p class="where">근무경력환산점 · 휴직</p><h3>자율연수휴직을 파견처럼 급지1로 입력</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">자율연수휴직 1년 · 1.0점</span><span class="k o">바름</span><span class="v">경력점에서 <b>제외</b></span></div></div>
-    <div class="mi"><p class="where">가산점</p><h3>포상을 여러 건 넣거나 포상점 + 연구실적점 중복</h3>
+    <div class="mi"><p class="where">가산점</p><h3>포상을 여러 건 넣거나 같은 실적을 포상점·연구실적점에 중복</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">교육감표창 1.5 + 교육장표창 1.0</span><span class="k o">바름</span><span class="v">교육감표창 <b>1.5</b>만</span></div></div>
     <div class="mi"><p class="where">근무경력환산점 · 급지</p><h3>급지가 바뀐 학교를 한 행으로 입력</h3>
       <div class="ex"><span class="k x">틀림</span><span class="v">구미오산 2022.03.01~2026.02.28 · 3급지</span><span class="k o">바름</span><span class="v">2022~2024학년도 <b>2급지</b> / 2025학년도 <b>3급지</b></span></div></div>
@@ -584,7 +584,7 @@ footer li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;heig
       <li><label><input type="checkbox" class="sw"><span>만기·조정이면 하처에 체크했다. 유예도 전보사유는 만기로 하고 참고사항에 적었다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>경력점에 현임교 2022. 3. 1. 이후 경력만 넣고, 2026. 3. 1. 전후를 나눴다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>2025학년도 이전 1년 미만 기간을 6개월 기준으로 고쳤다.</span></label></li>
-      <li><label><input type="checkbox" class="sw"><span>포상점·연구실적점은 1종만, 특수경력점은 4점 이하다.</span></label></li>
+      <li><label><input type="checkbox" class="sw"><span>포상점·연구실적점은 각각 1종만(같은 실적은 중복 불가), 특수경력점은 4점 이하다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>첨부물1에 ‘특수경력점및가산점확인서1부’를 띄어쓰기 없이 적었다(인사기록카드사본은 안 적음).</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>희망학교 수가 전보사유에 맞고 현임교·중복이 없다.</span></label></li>
       <li><label><input type="checkbox" class="sw"><span>내신서-프리폼 PDF를 자가 점검기에 올려 [수정] 항목을 모두 고쳤다.</span></label></li>

@@ -404,13 +404,15 @@ function splitDocuments(pages) {
   return docs.filter(d => d.items.length);
 }
 
+// 표가 다음 쪽으로 넘어가면 나이스가 '※ 가산점' 같은 제목과 머리글을 다시 인쇄하므로, 같은 제목의 조각을 모두 모은다.
+// 반환: { 제목: [조각1 items, 조각2 items, …] }
 function sections(items) {
   const heads = items.filter(it => /^※/.test(it.str)).sort((a, b) => a.y - b.y);
   const out = {};
   heads.forEach((h, i) => {
     const name = nz(h.str).replace('※', '');
     const y0 = h.y + 2, y1 = i + 1 < heads.length ? heads[i + 1].y - 2 : Infinity;
-    out[name] = items.filter(it => it !== h && it.y > y0 && it.y < y1);
+    (out[name] = out[name] || []).push(items.filter(it => it !== h && it.y > y0 && it.y < y1));
   });
   return out;
 }
@@ -501,54 +503,64 @@ function tableRows(items, cols, anchorKey, anchorRe, headerBottom, stopRe) {
   return { rows, sum };
 }
 
+// 쪽이 나뉜 표를 조각별로 읽어 행을 잇는다. 머리글이 없는 조각은 앞 조각의 열 위치를 쓴다. 합계는 마지막에 나온 것.
+function readTable(segs, headDefs, minCols, headerBottom, anchorKey, anchorRe, stopRe) {
+  const out = { rows: [], sum: null, ok: false };
+  let cols = null;
+  for (const seg of segs) {
+    if (!seg.length) continue;
+    const own = columnCenters(seg, headDefs);
+    const hasHead = own.length >= minCols;
+    if (hasHead) { cols = own; out.ok = true; }
+    if (!cols) continue;
+    const t = tableRows(seg, cols, anchorKey, anchorRe, hasHead ? headerBottom(seg, own) : -Infinity, stopRe);
+    out.rows.push(...t.rows);
+    if (t.sum) out.sum = t.sum;
+  }
+  return out;
+}
+
 function parseDocument(doc) {
   const sec = sections(doc.items);
-  const get = k => sec[Object.keys(sec).find(n => n.startsWith(k))] || [];
+  const segsOf = k => sec[Object.keys(sec).find(n => n.startsWith(k))] || [];
+  const get = k => segsOf(k).flat();
+  const colsBottom = (seg, cols) => Math.max(...cols.map(c => c.y));
   const r = { pages: doc.pages, warnings: [] };
   r.basic = labelValues(get('전보기본사항'), BASIC_LABELS);
   r.extra = labelValues(get('추가기본사항'), EXTRA_LABELS);
   r.defer = labelValues(get('유예및특례'), DEFER_LABELS);
 
   // 근무경력환산점
-  const cs = get('근무경력환산점');
-  const ccols = columnCenters(cs, [
+  const ct = readTable(segsOf('근무경력환산점'), [
     { key: 'cat', re: /^근무지경력/, nth: 0 }, { key: 'item', re: /^근무지경력/, nth: 1 },
     { key: 'org', re: /^기관명$/ }, { key: 'start', re: /^근무시작/ }, { key: 'end', re: /^근무종료/ },
     { key: 'ym', re: /^년월수$/ }, { key: 'grade', re: /^급지/ }, { key: 'yearPt', re: /^근무년수/ },
-    { key: 'monPt', re: /^근무월수/ }, { key: 'total', re: /^총점$/ }, { key: 'note', re: /^비고$/ }]);
-  r.career = { rows: [], sum: null, ok: ccols.length >= 9 };
-  if (r.career.ok) {
-    const hb = Math.max(...cs.filter(it => /^(구분|항목|일|환산점|기관명|년월수|급지정보|총점|비고)$/.test(nz(it.str)) && it.y < ccols[0].y + 15).map(it => it.y));
-    const t = tableRows(cs, ccols, 'start', /^\d{4}[-.]\d{2}[-.]\d{2}$/, hb, /^합$|^합계$|상한점적용/);
-    r.career.rows = t.rows.map(x => ({
+    { key: 'monPt', re: /^근무월수/ }, { key: 'total', re: /^총점$/ }, { key: 'note', re: /^비고$/ }], 9,
+  (seg, cols) => Math.max(...seg.filter(it => /^(구분|항목|일|환산점|기관명|년월수|급지정보|총점|비고)$/.test(nz(it.str)) && it.y < cols[0].y + 15).map(it => it.y)),
+  'start', /^\d{4}[-.]\d{2}[-.]\d{2}$/, /^합$|^합계$|상한점적용/);
+  r.career = { rows: [], sum: null, ok: ct.ok };
+  if (ct.ok) {
+    r.career.rows = ct.rows.map(x => ({
       cat: x.cells.cat || '', item: x.cells.item || '', org: x.cells.org || '', start: parseDate(x.cells.start), end: parseDate(x.cells.end),
       ymText: x.cells.ym || '', months: parseYM(x.cells.ym), gradeText: x.cells.grade || '', grade: parseGrade(x.cells.grade),
       yearPt: num(x.cells.yearPt) || 0, monPt: num(x.cells.monPt) || 0, total: num(x.cells.total) || 0, note: x.cells.note || '',
       yearPtRaw: x.cells.yearPt, monPtRaw: x.cells.monPt,
     }));
-    if (t.sum) r.career.sum = { cap: t.sum.cap, total: t.sum.cells.total != null ? t.sum.cells.total : null };
-  } else if (cs.length) r.warnings.push('근무경력환산점 표의 머리글을 찾지 못했습니다.');
+    if (ct.sum) r.career.sum = { cap: ct.sum.cap, total: ct.sum.cells.total != null ? ct.sum.cells.total : null };
+  } else if (get('근무경력환산점').length) r.warnings.push('근무경력환산점 표의 머리글을 찾지 못했습니다.');
 
   // 가산점
-  const bs = get('가산점');
-  const bcols = columnCenters(bs, [{ key: 'cat', re: /^가산구분$/ }, { key: 'item', re: /^가산항목$/ }, { key: 'pt', re: /^평정점$/ }, { key: 'note', re: /^비고$/ }]);
-  r.bonus = { rows: [], sum: null };
-  if (bcols.length >= 3) {
-    const hb = Math.max(...bcols.map(c => c.y));
-    const t = tableRows(bs, bcols, 'pt', /^-?\d+(\.\d+)?$/, hb, /^합계$|^합$|상한점적용/);
-    r.bonus.rows = t.rows.map(x => ({ cat: x.cells.cat || '', item: x.cells.item || '', pt: num(x.cells.pt) || 0, note: x.cells.note || '' }));
-    if (t.sum) r.bonus.sum = { cap: t.sum.cap, total: t.sum.cells.pt != null ? t.sum.cells.pt : null };
-  }
+  const bt = readTable(segsOf('가산점'), [{ key: 'cat', re: /^가산구분$/ }, { key: 'item', re: /^가산항목$/ }, { key: 'pt', re: /^평정점$/ }, { key: 'note', re: /^비고$/ }], 3,
+  colsBottom, 'pt', /^-?\d+(\.\d+)?$/, /^합계$|^합$|상한점적용/);
+  r.bonus = {
+    rows: bt.rows.map(x => ({ cat: x.cells.cat || '', item: x.cells.item || '', pt: num(x.cells.pt) || 0, note: x.cells.note || '' })),
+    sum: bt.sum ? { cap: bt.sum.cap, total: bt.sum.cells.pt != null ? bt.sum.cells.pt : null } : null,
+  };
 
   // 근무희망지
-  const ws = get('근무희망지');
-  const wcols = columnCenters(ws, [{ key: 'no', re: /^희망순번$/ }, { key: 'office', re: /^희망지역청$/ }, { key: 'school', re: /^희망학교$/ }, { key: 'zone', re: /^희망구역/ }, { key: 'note', re: /^비고$/ }]);
-  r.wish = [];
-  if (wcols.length >= 3) {
-    const hb = Math.max(...wcols.map(c => c.y));
-    const t = tableRows(ws, wcols, 'no', /^\d+$/, hb, null);
-    r.wish = t.rows.map(x => ({ no: +x.cells.no, office: x.cells.office || '', school: x.cells.school || '', zone: x.cells.zone || '', note: x.cells.note || '' }));
-  }
+  const wt = readTable(segsOf('근무희망지'), [{ key: 'no', re: /^희망순번$/ }, { key: 'office', re: /^희망지역청$/ }, { key: 'school', re: /^희망학교$/ }, { key: 'zone', re: /^희망구역/ }, { key: 'note', re: /^비고$/ }], 3,
+  colsBottom, 'no', /^\d+$/, null);
+  r.wish = wt.rows.map(x => ({ no: +x.cells.no, office: x.cells.office || '', school: x.cells.school || '', zone: x.cells.zone || '', note: x.cells.note || '' }));
 
   // 총점
   const ts = get('총점');
@@ -762,7 +774,7 @@ function check(d) {
     else if (!eq(rule.pt, a.pt)) add('A15', '오류', `가산점 ‘${a.item}’`, `평정점이 ${fmt3(a.pt)}점으로 기재되어 있으나 ${a.item}은 ${rule.pt}점입니다(별표1 3-다).`, `${rule.pt}점`);
     else add('A15', '통과', `포상점 ${a.item}`, `${fmt1(rule.pt)}점`);
   }
-  if (awards.length && bon.some(r => bonusKind(r) === '연구실적점')) add('A15', '오류', '가산점', '포상점과 연구실적점은 중복 산정할 수 없습니다. 유리한 1종만 인정합니다.');
+  if (awards.length && bon.some(r => bonusKind(r) === '연구실적점')) add('A15', '확인', '가산점', '포상점과 연구실적점이 함께 입력되어 있습니다. 같은 실적이면 중복 산정할 수 없으니(별표1 3) 서로 다른 실적인지 확인해 주세요.');
   const capGroups = {};
   for (const r of bon) { const k = bonusKind(r), c = CONFIG.bonusCaps.find(x => x.name === k); if (c) { capGroups[c.name] = capGroups[c.name] || { c, s: 0 }; capGroups[c.name].s += r.pt; } }
   for (const k of Object.keys(capGroups)) { const g = capGroups[k]; if (g.s > g.c.cap + 0.005) add('A16', '오류', '가산점', `${k} 합이 ${fmt3(g.s)}점으로 상한(${g.c.cap}점)을 넘습니다.`); }
