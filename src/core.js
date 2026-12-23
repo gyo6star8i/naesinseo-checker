@@ -519,7 +519,7 @@ function check(d) {
     else if (!eq(rule.pt, a.pt)) add('A15', '오류', `가산점 ‘${a.item}’`, `평정점이 ${fmt3(a.pt)}점으로 기재되어 있으나 ${a.item}은 ${rule.pt}점입니다(별표1 3-다).`, `${rule.pt}점`);
     else add('A15', '통과', `포상점 ${a.item}`, `${fmt1(rule.pt)}점`);
   }
-  if (awards.length && bon.some(r => bonusKind(r) === '연구실적점')) add('A15', '오류', '가산점', '포상점과 연구실적점은 중복 산정할 수 없습니다. 유리한 1종만 인정합니다.');
+  if (awards.length && bon.some(r => bonusKind(r) === '연구실적점')) add('A15', '확인', '가산점', '포상점과 연구실적점이 함께 입력되어 있습니다. 같은 실적이면 중복 산정할 수 없으니(별표1 3) 서로 다른 실적인지 확인해 주세요.');
   const capGroups = {};
   for (const r of bon) { const k = bonusKind(r), c = CONFIG.bonusCaps.find(x => x.name === k); if (c) { capGroups[c.name] = capGroups[c.name] || { c, s: 0 }; capGroups[c.name].s += r.pt; } }
   for (const k of Object.keys(capGroups)) { const g = capGroups[k]; if (g.s > g.c.cap + 0.005) add('A16', '오류', '가산점', `${k} 합이 ${fmt3(g.s)}점으로 상한(${g.c.cap}점)을 넘습니다.`); }
